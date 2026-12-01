@@ -1,0 +1,70 @@
+# Stage 2: MobileNetV2 Fine-tuning on PAD-UFES-20 (6 canonical classes)
+seed: 42
+
+dataset:
+  name: pad_ufes_20
+  raw_dir: ai_pipeline/data/raw/pad_ufes_20
+  metadata_csv: ai_pipeline/data/raw/pad_ufes_20/metadata.csv
+  splits_csv: ai_pipeline/data/processed/pad_ufes_splits.csv
+  cache_dir: ai_pipeline/data/processed/cache_224/pad_ufes_20
+  group_col: patient_id
+  target_col: diagnostic
+  class_order:
+    - ACK
+    - BCC
+    - MEL
+    - NEV
+    - SCC
+    - SEK
+
+image:
+  size: 224
+  channels: 3
+  resize_method: bilinear
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_deg: 20
+  zoom_range: 0.15
+  brightness_delta: 0.1
+  contrast_range: [0.9, 1.1]
+
+model:
+  architecture: mobilenet_v2
+  stage1_backbone_path: ai_pipeline/outputs/checkpoints/mobilenetv2_ham10000_backbone.keras
+  dropout: 0.35
+  num_classes: 6
+
+training:
+  profile: auto  # gpu | cpu_fast | cpu_minimal
+  batch_size: 32
+  class_weight: balanced
+  unfreeze_last_n_layers: 30
+  early_stopping_patience: 5
+  early_stopping_monitor: val_loss
+  profiles:
+    gpu:
+      phase_a_epochs: 8
+      phase_a_lr: 0.001
+      phase_b_epochs: 20
+      phase_b_lr: 0.0001
+    cpu_fast:
+      phase_a_epochs: 6
+      phase_a_lr: 0.001
+      phase_b_epochs: 10
+      phase_b_lr: 0.0001
+    cpu_minimal:
+      phase_a_epochs: 5
+      phase_a_lr: 0.001
+      phase_b_epochs: 6
+      phase_b_lr: 0.0001
+
+outputs:
+  checkpoints_dir: ai_pipeline/outputs/checkpoints
+  model_path: ai_pipeline/outputs/models/mobilenetv2.keras
+  direct_model_path: ai_pipeline/outputs/models/mobilenetv2_direct.keras
+  parity_dir: ai_pipeline/outputs/parity
+  figures_dir: ai_pipeline/outputs/figures
+  tables_dir: ai_pipeline/outputs/tables
+  logs_dir: ai_pipeline/outputs/logs

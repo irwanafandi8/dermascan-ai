@@ -1,0 +1,72 @@
+# Stage 1: MobileNetV2 Pretraining on HAM10000 (7 classes)
+seed: 42
+
+dataset:
+  name: ham10000
+  raw_dir: ai_pipeline/data/raw/ham10000
+  metadata_csv: ai_pipeline/data/raw/ham10000/HAM10000_metadata.csv
+  splits_csv: ai_pipeline/data/processed/ham10000_splits.csv
+  cache_dir: ai_pipeline/data/processed/cache_224/ham10000
+  group_col: lesion_id
+  target_col: dx
+  class_order:
+    - akiec
+    - bcc
+    - bkl
+    - df
+    - mel
+    - nv
+    - vasc
+
+image:
+  size: 224
+  channels: 3
+  resize_method: bilinear
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_deg: 20
+  zoom_range: 0.15
+  brightness_delta: 0.1
+  contrast_range: [0.9, 1.1]
+
+model:
+  architecture: mobilenet_v2
+  weights: imagenet
+  dropout: 0.30
+  num_classes: 7
+
+training:
+  profile: auto  # resolved from outputs/logs/training_profile.md (gpu | cpu_fast | cpu_minimal)
+  batch_size: 32
+  class_weight: balanced
+  unfreeze_last_n_layers: 30
+  early_stopping_patience: 3
+  early_stopping_monitor: val_loss
+  profiles:
+    gpu:
+      max_per_class: null
+      phase_a_epochs: 5
+      phase_a_lr: 0.001
+      phase_b_epochs: 10
+      phase_b_lr: 0.0001
+    cpu_fast:
+      max_per_class: 1500
+      phase_a_epochs: 3
+      phase_a_lr: 0.001
+      phase_b_epochs: 4
+      phase_b_lr: 0.0001
+    cpu_minimal:
+      max_per_class: 800
+      phase_a_epochs: 2
+      phase_a_lr: 0.001
+      phase_b_epochs: 3
+      phase_b_lr: 0.0001
+
+outputs:
+  checkpoints_dir: ai_pipeline/outputs/checkpoints
+  backbone_path: ai_pipeline/outputs/checkpoints/mobilenetv2_ham10000_backbone.keras
+  figures_dir: ai_pipeline/outputs/figures
+  tables_dir: ai_pipeline/outputs/tables
+  logs_dir: ai_pipeline/outputs/logs

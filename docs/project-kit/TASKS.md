@@ -3,10 +3,10 @@
 Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=Nurmala, TS=Tiara. **Hari** = target selesai (D1..D7). Ubah `[ ]` -> `[x]` hanya bila Definition of Done (AGENTS.md bagian 5) terpenuhi.
 
 ## Fase 0-1: Fondasi (D1)
-- [ ] **T1.1 Scaffold ai_pipeline/ & backend_api/ + YAML** | NR | P0 | D1 | dep: -
+- [x] **T1.1 Scaffold ai_pipeline/ & backend_api/ + YAML** | NR | P0 | D1 | dep: -
   - Buat struktur `ML_SPEC.md` bagian 1, `requirements-train.txt`, `requirements-api.txt`, YAML config, `.gitignore`, `README` modul.
   - Verifikasi: `pip install -r` di `.venv` sukses, `pip check` bersih, `python -c "import tensorflow, lightgbm, fastapi"`.
-- [ ] **T1.2 Scaffold mobile_app/ + dependensi + seed + izin Android** | IA | P0 | D1 | dep: -
+- [x] **T1.2 Scaffold mobile_app/ + dependensi + seed + izin Android** | IA | P0 | D1 | dep: -
   - `pubspec.yaml`: flutter_bloc, equatable, dio, sqflite, path, path_provider, camera, image_picker, flutter_image_compress, get_it, intl, uuid; dev: bloc_test, mocktail, sqflite_common_ffi. Salin `fixtures/diseases_seed.json` ke `assets/seed/`. Manifest: CAMERA, INTERNET, `usesCleartextTraffic` (DESIGN.md bagian 3).
   - Verifikasi: `cd mobile_app && flutter pub get && flutter analyze`.
 - [ ] **T1.3 Seed, class mapping, anti-leakage splits** | NR | P0 | D1 | dep: T1.1, dataset terunduh

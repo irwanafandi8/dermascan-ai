@@ -1,0 +1,85 @@
+# Tabular Pipeline: LightGBM + 4 Baselines on PAD-UFES-20 (9 clinical features)
+seed: 42
+
+dataset:
+  name: pad_ufes_20
+  metadata_csv: ai_pipeline/data/raw/pad_ufes_20/metadata.csv
+  splits_csv: ai_pipeline/data/processed/pad_ufes_splits.csv
+  group_col: patient_id
+  target_col: diagnostic
+  class_order:
+    - ACK
+    - BCC
+    - MEL
+    - NEV
+    - SCC
+    - SEK
+
+features:
+  numeric:
+    - age
+  categorical:
+    - gender
+    - region
+    - itch
+    - hurt
+    - grew
+    - bleed
+    - changed
+    - elevation
+  missing_token: UNK
+  age_valid_range: [0, 120]
+  forbidden_columns:
+    - biopsed
+    - patient_id
+    - lesion_id
+    - img_id
+    - diagnostic
+    - diameter_1
+    - diameter_2
+    - smoke
+    - drink
+    - background_father
+    - background_mother
+    - pesticide
+    - skin_cancer_history
+    - cancer_history
+    - has_piped_water
+    - has_sewage_system
+    - fitspatrick
+
+lgbm_params:
+  objective: multiclass
+  num_class: 6
+  class_weight: balanced
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 15
+  min_child_samples: 10
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+  early_stopping_rounds: 30
+
+baselines:
+  random_forest:
+    n_estimators: 300
+    class_weight: balanced
+    random_state: 42
+  svm:
+    probability: true
+    class_weight: balanced
+    random_state: 42
+  knn:
+    n_neighbors: 7
+  naive_bayes:
+    variant: gaussian
+
+outputs:
+  model_path: ai_pipeline/outputs/models/lgbm_model.joblib
+  encoder_path: ai_pipeline/outputs/models/tabular_encoder.joblib
+  feature_schema_path: ai_pipeline/outputs/models/feature_schema.json
+  parity_dir: ai_pipeline/outputs/parity
+  figures_dir: ai_pipeline/outputs/figures
+  tables_dir: ai_pipeline/outputs/tables
+  logs_dir: ai_pipeline/outputs/logs

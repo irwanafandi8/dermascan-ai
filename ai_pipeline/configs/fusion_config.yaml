@@ -1,0 +1,43 @@
+# Late Fusion Calibration & Export Configuration
+seed: 42
+
+class_order:
+  - ACK
+  - BCC
+  - MEL
+  - NEV
+  - SCC
+  - SEK
+
+cancer_classes:
+  - MEL
+  - BCC
+  - SCC
+
+calibration:
+  calibrated_on: val
+  w_cnn_min: 0.50
+  w_cnn_max: 0.80
+  w_cnn_step: 0.05
+  default_w_cnn: 0.65
+  default_w_lgbm: 0.35
+  selection_metric: "0.5*macro_f1 + 0.5*mean_recall(MEL,BCC,SCC)"
+  macro_f1_weight: 0.5
+  cancer_recall_weight: 0.5
+
+inputs:
+  splits_csv: ai_pipeline/data/processed/pad_ufes_splits.csv
+  metadata_csv: ai_pipeline/data/raw/pad_ufes_20/metadata.csv
+  cnn_model_path: ai_pipeline/outputs/models/mobilenetv2.keras
+  cnn_direct_model_path: ai_pipeline/outputs/models/mobilenetv2_direct.keras
+  lgbm_model_path: ai_pipeline/outputs/models/lgbm_model.joblib
+  tabular_encoder_path: ai_pipeline/outputs/models/tabular_encoder.joblib
+  feature_schema_path: ai_pipeline/outputs/models/feature_schema.json
+  diseases_seed_path: docs/project-kit/fixtures/diseases_seed.json
+
+outputs:
+  fusion_config_json: ai_pipeline/outputs/models/fusion_config.json
+  backend_artifacts_dir: backend_api/artifacts
+  figures_dir: ai_pipeline/outputs/figures
+  tables_dir: ai_pipeline/outputs/tables
+  logs_dir: ai_pipeline/outputs/logs

@@ -1,0 +1,40 @@
+# Python & Virtual Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# AI Pipeline Data & Heavy Outputs (G-11)
+ai_pipeline/data/raw/
+ai_pipeline/data/processed/
+ai_pipeline/outputs/checkpoints/
+*.npy
+*.npz
+*.h5
+
+# Flutter & Build Artifacts
+build/
+mobile_app/build/
+mobile_app/.dart_tool/
+.dart_tool/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
