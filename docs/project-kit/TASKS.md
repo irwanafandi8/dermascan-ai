@@ -36,10 +36,10 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - `src/fusion/calibrate.py`, `evaluate_fusion.py`, `export_to_backend.py` -> 6 artefak di `backend_api/artifacts/` + `VERSIONS.txt`. **Titik integrasi I-2.**
 
 ## Fase 3: Backend (D3-D5)
-- [ ] **T3.2 Layanan inferensi in-memory + POST /analyze (real)** | NR | P0 | D3 (mock-compatible), D4-D5 (real) | dep: T3.1; model asli dari T2.5
+- [x] **T3.2 Layanan inferensi in-memory + POST /analyze (real)** | NR | P0 | D3 (mock-compatible), D4-D5 (real) | dep: T3.1; model asli dari T2.5
   - `cnn_service`, `lgbm_service`, `fusion_service`; inferensi paralel (`asyncio.to_thread` + `gather`); validasi magic bytes + 5 MB; Top-3 + disclaimer; muat model **sekali** saat startup (warm-up 1 inferensi).
   - Verifikasi: Swagger `/docs` mengembalikan JSON mengikuti `API.md`; median waktu <= 5 s (10 percobaan).
-- [ ] **T3.3 Pytest** | NR | P0 | D5 | dep: T3.2
+- [x] **T3.3 Pytest** | NR | P0 | D5 | dep: T3.2
   - `tests/test_api.py` sesuai `TESTING.md` bagian 2. Verifikasi: `cd backend_api && pytest -v` 100% lulus (mode mock dan real bila artefak ada).
 
 ## Fase 4: Flutter (D1-D5)

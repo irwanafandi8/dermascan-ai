@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import time
 from typing import Optional
 
 from fastapi import APIRouter, File, Form, Header, Request, UploadFile
@@ -11,6 +13,12 @@ from app.schemas.screening import AnalyzeResponse, BodyLocation, Gender
 from app.services.image_validator import validate_image_bytes
 
 router = APIRouter(prefix="/screenings", tags=["screenings"])
+
+_MODEL_NOT_READY = ApiError(
+    status_code=503,
+    error_code="MODEL_NOT_READY",
+    message="Model AI belum siap. Coba beberapa saat lagi.",
+)
 
 
 @router.post("/analyze", response_model=AnalyzeResponse)
@@ -26,26 +34,12 @@ async def analyze_screening(
     is_bleeding: int = Form(..., ge=0, le=1),
     is_changed: int = Form(0, ge=0, le=1),
     is_elevated: int = Form(0, ge=0, le=1),
-    duration_days: Optional[int] = Form(None, ge=0),
+    duration_days: Optional[int] = Form(None, ge=0),  # accepted, NOT used by the model
     x_mock_delay_ms: Optional[int] = Header(default=None, alias="X-Mock-Delay-Ms", ge=0),
 ) -> AnalyzeResponse:
-    # Touch validated fields explicitly so linters/type-checkers know they are part of the contract.
-    _ = (
-        age,
-        gender,
-        body_location,
-        is_itching,
-        is_painful,
-        is_growing,
-        is_bleeding,
-        is_changed,
-        is_elevated,
-        duration_days,
-    )
-
     # Stateless in-memory read (G-03: never write image bytes to disk, never log bytes).
     raw_bytes = await image.read()
-    _rgb_image = validate_image_bytes(raw_bytes)
+    rgb_image = validate_image_bytes(raw_bytes)
 
     state = request.app.state
     if state.mode == "mock":
@@ -55,16 +49,34 @@ async def analyze_screening(
         )
         return AnalyzeResponse(**payload)
 
-    # Real inference will be wired in T3.2 once artifacts are exported in T2.5.
     if not (state.models_loaded.get("cnn") and state.models_loaded.get("lgbm")):
-        raise ApiError(
-            status_code=503,
-            error_code="MODEL_NOT_READY",
-            message="Model AI belum siap. Coba beberapa saat lagi.",
-        )
+        raise _MODEL_NOT_READY
 
-    raise ApiError(
-        status_code=503,
-        error_code="MODEL_NOT_READY",
-        message="Model AI belum siap. Coba beberapa saat lagi.",
-    )
+    form_payload = {
+        "age": age,
+        "gender": gender.value,
+        "body_location": body_location.value,
+        "is_itching": is_itching,
+        "is_painful": is_painful,
+        "is_growing": is_growing,
+        "is_bleeding": is_bleeding,
+        "is_changed": is_changed,
+        "is_elevated": is_elevated,
+    }
+
+    started = time.perf_counter()
+    try:
+        p_cnn, p_lgbm = await asyncio.gather(
+            asyncio.to_thread(state.cnn_service.predict, rgb_image),
+            asyncio.to_thread(state.lgbm_service.predict, form_payload),
+        )
+        elapsed_ms = int(round((time.perf_counter() - started) * 1000))
+        payload = state.fusion_service.build_response(p_cnn, p_lgbm, inference_time_ms=elapsed_ms)
+    except Exception:  # noqa: BLE001 - never leak internals to the client
+        raise ApiError(
+            status_code=500,
+            error_code="INFERENCE_ERROR",
+            message="Terjadi kesalahan saat analisis. Silakan coba lagi.",
+        ) from None
+
+    return AnalyzeResponse(**payload)
