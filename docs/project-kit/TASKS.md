@@ -22,9 +22,9 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 ## Fase 2: Pemodelan AI (D1-D4)
 - [x] **T2.0 Cache gambar + benchmark kecepatan** | TS | P0 | D1-D2 | dep: T1.3
   - `build_image_cache.py` (224x224), `benchmark_speed.py` (ML_SPEC bagian 7). Putuskan profil training dan catat di `outputs/logs/training_profile.md`.
-- [ ] **T2.1 EDA & cleaning PAD-UFES-20** | NR | P0 | D2 | dep: T1.4
+- [x] **T2.1 EDA & cleaning PAD-UFES-20** | NR | P0 | D2 | dep: T1.4
   - `src/tabular/eda_cleaning.py`; grafik `eda_*.png`, `cleaning_log.md` (missing ~35%, outlier age, distribusi 6 kelas, drop kolom terlarang).
-- [ ] **T2.2 LightGBM + 4 baseline** | NR | P0 (LGBM), P1 (4 baseline) | D2 | dep: T1.3, T2.1
+- [x] **T2.2 LightGBM + 4 baseline** | NR | P0 (LGBM), P1 (4 baseline) | D2 | dep: T1.3, T2.1
   - `train_lgbm.py`; artefak `lgbm_model.joblib`, `tabular_encoder.joblib`, `feature_schema.json`; `metrics_tabular_comparison.csv/.md`; CM 300 DPI.
   - Verifikasi: skrip sukses; tes paritas tabular (3 baris referensi) tersimpan.
 - [ ] **T2.3 CNN Stage 1 (HAM10000)** | TS | P0 | D2 mulai, selesai D3 pagi | dep: T2.0

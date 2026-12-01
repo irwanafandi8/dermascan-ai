@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "class_order": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "tolerance": 0.001,
+  "cases": [
+    {
+      "case_id": "parity_row_1_high_risk_profile",
+      "api_input": {
+        "age": 68,
+        "gender": "L",
+        "body_location": "FACE",
+        "is_itching": 1,
+        "is_painful": 0,
+        "is_growing": 1,
+        "is_bleeding": 1,
+        "is_changed": 1,
+        "is_elevated": 1
+      },
+      "normalized_features": {
+        "age": 68.0,
+        "gender": "MALE",
+        "region": "FACE",
+        "itch": "True",
+        "hurt": "False",
+        "grew": "True",
+        "bleed": "True",
+        "changed": "True",
+        "elevation": "True"
+      },
+      "probabilities": [
+        0.0657707,
+        0.57544419,
+        0.00342896,
+        0.00300016,
+        0.34819177,
+        0.00416423
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.0657707,
+        "BCC": 0.57544419,
+        "MEL": 0.00342896,
+        "NEV": 0.00300016,
+        "SCC": 0.34819177,
+        "SEK": 0.00416423
+      }
+    },
+    {
+      "case_id": "parity_row_2_mid_risk_profile",
+      "api_input": {
+        "age": 54,
+        "gender": "P",
+        "body_location": "FOREARM",
+        "is_itching": 1,
+        "is_painful": 0,
+        "is_growing": 0,
+        "is_bleeding": 0,
+        "is_changed": 0,
+        "is_elevated": 0
+      },
+      "normalized_features": {
+        "age": 54.0,
+        "gender": "FEMALE",
+        "region": "FOREARM",
+        "itch": "True",
+        "hurt": "False",
+        "grew": "False",
+        "bleed": "False",
+        "changed": "False",
+        "elevation": "False"
+      },
+      "probabilities": [
+        0.92689668,
+        0.04059637,
+        0.00312817,
+        0.00167936,
+        0.0222046,
+        0.00549482
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.92689668,
+        "BCC": 0.04059637,
+        "MEL": 0.00312817,
+        "NEV": 0.00167936,
+        "SCC": 0.0222046,
+        "SEK": 0.00549482
+      }
+    },
+    {
+      "case_id": "parity_row_3_low_risk_profile",
+      "api_input": {
+        "age": 26,
+        "gender": "P",
+        "body_location": "BACK",
+        "is_itching": 0,
+        "is_painful": 0,
+        "is_growing": 0,
+        "is_bleeding": 0,
+        "is_changed": 0,
+        "is_elevated": 1
+      },
+      "normalized_features": {
+        "age": 26.0,
+        "gender": "FEMALE",
+        "region": "BACK",
+        "itch": "False",
+        "hurt": "False",
+        "grew": "False",
+        "bleed": "False",
+        "changed": "False",
+        "elevation": "True"
+      },
+      "probabilities": [
+        0.00821739,
+        0.01501195,
+        0.00121377,
+        0.97026427,
+        0.00166204,
+        0.00363058
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.00821739,
+        "BCC": 0.01501195,
+        "MEL": 0.00121377,
+        "NEV": 0.97026427,
+        "SCC": 0.00166204,
+        "SEK": 0.00363058
+      }
+    }
+  ]
+}
