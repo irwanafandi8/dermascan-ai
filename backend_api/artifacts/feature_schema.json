@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "class_order": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "numeric_features": [
+    "age"
+  ],
+  "categorical_features": [
+    "gender",
+    "region",
+    "itch",
+    "hurt",
+    "grew",
+    "bleed",
+    "changed",
+    "elevation"
+  ],
+  "missing_token": "UNK",
+  "raw_csv_normalization": {
+    "binary_symptoms_raw_values": [
+      "TRUE",
+      "FALSE",
+      "UNK"
+    ],
+    "binary_symptoms_normalized_values": [
+      "True",
+      "False",
+      "UNK"
+    ],
+    "gender_normalized_values": [
+      "MALE",
+      "FEMALE",
+      "UNK"
+    ],
+    "age_valid_range": [
+      0,
+      120
+    ]
+  },
+  "api_to_model_mapping": {
+    "age": "age",
+    "gender": {
+      "L": "MALE",
+      "P": "FEMALE"
+    },
+    "body_location": "region",
+    "is_itching": "itch",
+    "is_painful": "hurt",
+    "is_growing": "grew",
+    "is_bleeding": "bleed",
+    "is_changed": "changed",
+    "is_elevated": "elevation",
+    "binary_encoding": {
+      "0": "False",
+      "1": "True"
+    }
+  },
+  "forbidden_columns": [
+    "biopsed",
+    "patient_id",
+    "lesion_id",
+    "img_id",
+    "diagnostic",
+    "diameter_1",
+    "diameter_2",
+    "smoke",
+    "drink",
+    "background_father",
+    "background_mother",
+    "pesticide",
+    "skin_cancer_history",
+    "cancer_history",
+    "has_piped_water",
+    "has_sewage_system",
+    "fitspatrick"
+  ],
+  "encoded_feature_names": [
+    "num__age",
+    "cat__gender_FEMALE",
+    "cat__gender_MALE",
+    "cat__gender_UNK",
+    "cat__region_ABDOMEN",
+    "cat__region_ARM",
+    "cat__region_BACK",
+    "cat__region_CHEST",
+    "cat__region_EAR",
+    "cat__region_FACE",
+    "cat__region_FOOT",
+    "cat__region_FOREARM",
+    "cat__region_HAND",
+    "cat__region_LIP",
+    "cat__region_NECK",
+    "cat__region_NOSE",
+    "cat__region_SCALP",
+    "cat__region_THIGH",
+    "cat__itch_False",
+    "cat__itch_True",
+    "cat__itch_UNK",
+    "cat__hurt_False",
+    "cat__hurt_True",
+    "cat__hurt_UNK",
+    "cat__grew_False",
+    "cat__grew_True",
+    "cat__grew_UNK",
+    "cat__bleed_False",
+    "cat__bleed_True",
+    "cat__bleed_UNK",
+    "cat__changed_False",
+    "cat__changed_True",
+    "cat__changed_UNK",
+    "cat__elevation_False",
+    "cat__elevation_True"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "w_cnn": 0.5,
+  "w_lgbm": 0.5,
+  "selection_metric": "0.5*macro_f1 + 0.5*mean_recall(MEL,BCC,SCC)",
+  "selection_score_val": 0.6324,
+  "calibrated_on": "pad_ufes val split",
+  "class_order": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ]
+}

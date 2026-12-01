@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "class_order": ["ACK", "BCC", "MEL", "NEV", "SCC", "SEK"],
+  "diseases": [
+    {
+      "disease_code": "ACK",
+      "disease_name": "Actinic Keratosis",
+      "severity_level": "SEDANG",
+      "description": "Lesi pra-kanker berupa bercak kasar dan bersisik akibat paparan sinar UV jangka panjang, umumnya di wajah, telinga, tangan, atau area lain yang sering terpapar matahari.",
+      "initial_recommendation": "Disarankan berkonsultasi dengan dokter kulit untuk evaluasi. Gunakan tabir surya SPF 30 atau lebih dan hindari paparan matahari berlebihan.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    },
+    {
+      "disease_code": "BCC",
+      "disease_name": "Basal Cell Carcinoma",
+      "severity_level": "TINGGI",
+      "description": "Jenis kanker kulit yang paling umum, tumbuh lambat pada area yang sering terpapar sinar matahari dan jarang menyebar, namun perlu ditangani.",
+      "initial_recommendation": "Disarankan segera berkonsultasi dengan dokter spesialis kulit (Sp.KK/Sp.DVE) untuk pemeriksaan langsung.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    },
+    {
+      "disease_code": "MEL",
+      "disease_name": "Melanoma",
+      "severity_level": "TINGGI",
+      "description": "Kanker kulit yang berasal dari sel pigmen (melanosit). Dapat berkembang cepat dan menyebar bila terlambat ditangani.",
+      "initial_recommendation": "Segera jadwalkan pemeriksaan ke dokter spesialis kulit (Sp.KK/Sp.DVE). Jangan menunda pemeriksaan.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    },
+    {
+      "disease_code": "NEV",
+      "disease_name": "Melanocytic Nevus (Tahi Lalat)",
+      "severity_level": "RENDAH",
+      "description": "Tahi lalat, kumpulan sel pigmen yang umumnya jinak.",
+      "initial_recommendation": "Umumnya jinak. Pantau berkala bila ada perubahan bentuk, warna, atau ukuran (aturan ABCDE) melalui fitur Riwayat, dan periksakan bila berubah.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    },
+    {
+      "disease_code": "SCC",
+      "disease_name": "Squamous Cell Carcinoma",
+      "severity_level": "TINGGI",
+      "description": "Kanker kulit dari sel skuamosa (termasuk penyakit Bowen) yang dapat tumbuh lebih agresif dibanding BCC, sering pada kulit yang terpapar matahari.",
+      "initial_recommendation": "Prioritaskan pemeriksaan ke dokter spesialis kulit (Sp.KK/Sp.DVE) untuk evaluasi lebih lanjut.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    },
+    {
+      "disease_code": "SEK",
+      "disease_name": "Seborrheic Keratosis",
+      "severity_level": "RENDAH",
+      "description": "Pertumbuhan kulit jinak yang sering tampak seperti bercak menonjol berwarna cokelat dan 'menempel', lazim pada usia dewasa.",
+      "initial_recommendation": "Umumnya jinak. Pantau berkala; periksakan bila berubah cepat, berdarah, atau teriritasi.",
+      "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# DermaScan AI — Backend Artifacts Manifest & Library Versions
+python==3.10.6
+platform==Windows-10-10.0.26200-SP0
+class_order==ACK,BCC,MEL,NEV,SCC,SEK
+fusion_weights==cnn:0.50,lgbm:0.50
+
+[libraries]
+tensorflow==2.17.1
+keras==3.12.4
+lightgbm==4.7.0
+scikit-learn==1.5.2
+numpy==1.26.4
+pandas==2.3.3
+joblib==1.6.0
+pillow==12.3.0
+fastapi==0.162.5
+pydantic==2.14.4
+
+[artifacts_sha256]
+diseases_catalog.json  size=3451  sha256=4dbfe48dd534a0bc090dd316e9d2529a1356f83e9e67166da81a9ed636ff4358
+feature_schema.json  size=2371  sha256=6168095bb65b1419f53474d687eee93aaef5e496c71eab8d19b097b7eccc5a85
+fusion_config.json  size=298  sha256=875bcdbd95495d1d598419249d9918b17ea200c923d6e9f7ecc80872bca0efce
+lgbm_model.joblib  size=889500  sha256=9455dc92e7fec0b4a1e3619611cc944bef5a24169a0c178c95aebeb5b914d7eb
+mobilenetv2.keras  size=21800161  sha256=8ab20881c6683c4f80eaacdaebf51f9f9c16ced46af527c557798e5f7b4be7ff
+tabular_encoder.joblib  size=4693  sha256=e8120578db96661f93db81ab293130003ad4fe5064d17d047fcdf5cd0ba31bf5

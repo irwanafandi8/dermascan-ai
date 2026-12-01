@@ -30,9 +30,9 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 - [x] **T2.3 CNN Stage 1 (HAM10000)** | TS | P0 | D2 mulai, selesai D3 pagi | dep: T2.0
   - `src/cnn/*`, `train_cnn_stage1.py`; jalankan di latar belakang; checkpoint tiap epoch.
   - Verifikasi: `mobilenetv2_ham10000_backbone.keras`, kurva training, CM HAM10000.
-- [ ] **T2.4 CNN Stage 2 (PAD-UFES-20) (+ Direct baseline P1)** | NR | P0 (Two-Stage), P1 (Direct) | D3-D4 | dep: T2.3
+- [x] **T2.4 CNN Stage 2 (PAD-UFES-20) (+ Direct baseline P1)** | NR | P0 (Two-Stage), P1 (Direct) | D3-D4 | dep: T2.3
   - `train_cnn_stage2.py [--direct-imagenet]`; `outputs/models/mobilenetv2.keras`, CM 300 DPI, laporan per kelas, referensi paritas CNN.
-- [ ] **T2.5 Kalibrasi Fusion + export artefak** | NR | P0 | D4 | dep: T2.2, T2.4
+- [x] **T2.5 Kalibrasi Fusion + export artefak** | NR | P0 | D4 | dep: T2.2, T2.4
   - `src/fusion/calibrate.py`, `evaluate_fusion.py`, `export_to_backend.py` -> 6 artefak di `backend_api/artifacts/` + `VERSIONS.txt`. **Titik integrasi I-2.**
 
 ## Fase 3: Backend (D3-D5)

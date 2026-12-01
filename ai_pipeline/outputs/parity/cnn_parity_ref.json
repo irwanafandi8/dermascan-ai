@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "class_order": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "tolerance": 0.001,
+  "cases": [
+    {
+      "case_id": "cnn_parity_0",
+      "source_img_id": "PAT_302_651_529.png",
+      "true_label": "BCC",
+      "image_file": "cnn_parity_0.png",
+      "probabilities": [
+        0.05928658,
+        0.84009355,
+        2.38e-06,
+        0.00014461,
+        0.10046032,
+        1.257e-05
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.05928658,
+        "BCC": 0.84009355,
+        "MEL": 2.38e-06,
+        "NEV": 0.00014461,
+        "SCC": 0.10046032,
+        "SEK": 1.257e-05
+      }
+    },
+    {
+      "case_id": "cnn_parity_1",
+      "source_img_id": "PAT_1029_135_239.png",
+      "true_label": "ACK",
+      "image_file": "cnn_parity_1.png",
+      "probabilities": [
+        0.05024688,
+        0.93360543,
+        9.438e-05,
+        0.00120506,
+        0.0146627,
+        0.00018547
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.05024688,
+        "BCC": 0.93360543,
+        "MEL": 9.438e-05,
+        "NEV": 0.00120506,
+        "SCC": 0.0146627,
+        "SEK": 0.00018547
+      }
+    },
+    {
+      "case_id": "cnn_parity_2",
+      "source_img_id": "PAT_2088_4524_465.png",
+      "true_label": "NEV",
+      "image_file": "cnn_parity_2.png",
+      "probabilities": [
+        0.06833609,
+        0.04644535,
+        0.19422205,
+        0.29003829,
+        0.01034281,
+        0.3906154
+      ],
+      "probabilities_by_class": {
+        "ACK": 0.06833609,
+        "BCC": 0.04644535,
+        "MEL": 0.19422205,
+        "NEV": 0.29003829,
+        "SCC": 0.01034281,
+        "SEK": 0.3906154
+      }
+    }
+  ]
+}

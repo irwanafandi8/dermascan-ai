@@ -1,0 +1,65 @@
+{
+  "mode": "two_stage",
+  "profile": "cpu_fast",
+  "class_order": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "elapsed_minutes": 8.07,
+  "val_accuracy": 0.6234,
+  "val_macro_f1": 0.5167,
+  "val_balanced_accuracy": 0.5252,
+  "test_accuracy": 0.6536,
+  "test_macro_f1": 0.5533,
+  "test_balanced_accuracy": 0.5628,
+  "test_recall_MEL": 0.7143,
+  "test_recall_BCC": 0.8403,
+  "test_recall_SCC": 0.2571,
+  "test_mean_cancer_recall": 0.6039,
+  "test_per_class": {
+    "ACK": {
+      "precision": 0.6907,
+      "recall": 0.67,
+      "f1": 0.6802,
+      "support": 100
+    },
+    "BCC": {
+      "precision": 0.7076,
+      "recall": 0.8403,
+      "f1": 0.7683,
+      "support": 144
+    },
+    "MEL": {
+      "precision": 0.4545,
+      "recall": 0.7143,
+      "f1": 0.5556,
+      "support": 7
+    },
+    "NEV": {
+      "precision": 0.7619,
+      "recall": 0.4103,
+      "f1": 0.5333,
+      "support": 39
+    },
+    "SCC": {
+      "precision": 0.375,
+      "recall": 0.2571,
+      "f1": 0.3051,
+      "support": 35
+    },
+    "SEK": {
+      "precision": 0.4706,
+      "recall": 0.4848,
+      "f1": 0.4776,
+      "support": 33
+    }
+  },
+  "model_path": "ai_pipeline\\outputs\\models\\mobilenetv2.keras",
+  "curves_path": "ai_pipeline\\outputs\\figures\\cnn_stage2_curves.png",
+  "cm_path": "ai_pipeline\\outputs\\figures\\cm_cnn_pad_ufes.png",
+  "parity_ref_path": "ai_pipeline\\outputs\\parity\\cnn_parity_ref.json"
+}
