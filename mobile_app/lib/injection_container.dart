@@ -11,6 +11,12 @@ import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 import 'features/profile/domain/usecases/profile_usecases.dart';
 import 'features/profile/presentation/cubit/profile_cubit.dart';
+import 'features/screening/data/datasources/screening_local_data_source.dart';
+import 'features/screening/data/datasources/screening_remote_data_source.dart';
+import 'features/screening/data/repositories/screening_repository_impl.dart';
+import 'features/screening/domain/repositories/screening_repository.dart';
+import 'features/screening/domain/usecases/screening_usecases.dart';
+import 'features/screening/presentation/bloc/screening_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -24,19 +30,23 @@ Future<void> registerCoreDependencies(
   String? databasePath,
   Future<String> Function()? seedLoader,
   Future<Directory> Function()? profilePrefsDirProvider,
+  Future<Directory> Function()? imageStorageBaseDirProvider,
 }) async {
   locator
     ..registerLazySingleton<DiseaseSeeder>(() => DiseaseSeeder(loadJson: seedLoader))
     ..registerLazySingleton<AppDatabase>(
       () => AppDatabase(seeder: locator<DiseaseSeeder>(), pathOverride: databasePath),
     )
-    ..registerLazySingleton<LocalImageStorage>(LocalImageStorage.new)
+    ..registerLazySingleton<LocalImageStorage>(
+      () => LocalImageStorage(baseDirProvider: imageStorageBaseDirProvider),
+    )
     ..registerLazySingleton<DioClient>(() => DioClient(baseUrl: apiBaseUrl));
 
   // Open eagerly so seeding / schema problems surface at startup, not at first use.
   await locator<AppDatabase>().database;
 
   _registerProfileFeature(locator, prefsDirProvider: profilePrefsDirProvider);
+  _registerScreeningFeature(locator);
 }
 
 void _registerProfileFeature(
@@ -68,6 +78,40 @@ void _registerProfileFeature(
         deleteProfile: locator<DeleteProfileUseCase>(),
         getActiveProfileId: locator<GetActiveProfileIdUseCase>(),
         setActiveProfileId: locator<SetActiveProfileIdUseCase>(),
+      ),
+    );
+}
+
+void _registerScreeningFeature(GetIt locator) {
+  locator
+    ..registerLazySingleton<ScreeningRemoteDataSource>(
+      () => ScreeningRemoteDataSourceImpl(locator<DioClient>()),
+    )
+    ..registerLazySingleton<ScreeningLocalDataSource>(
+      () => ScreeningLocalDataSourceImpl(
+        appDatabase: locator<AppDatabase>(),
+        imageStorage: locator<LocalImageStorage>(),
+      ),
+    )
+    ..registerLazySingleton<ScreeningRepository>(
+      () => ScreeningRepositoryImpl(
+        remoteDataSource: locator<ScreeningRemoteDataSource>(),
+        localDataSource: locator<ScreeningLocalDataSource>(),
+      ),
+    )
+    ..registerLazySingleton(
+      () => AnalyzeAndSaveScreeningUseCase(locator<ScreeningRepository>()),
+    )
+    ..registerLazySingleton(
+      () => GetLesionGroupsUseCase(locator<ScreeningRepository>()),
+    )
+    ..registerLazySingleton(
+      () => UpdateScreeningNotesUseCase(locator<ScreeningRepository>()),
+    )
+    ..registerFactory<ScreeningBloc>(
+      () => ScreeningBloc(
+        analyzeAndSaveScreening: locator<AnalyzeAndSaveScreeningUseCase>(),
+        updateScreeningNotes: locator<UpdateScreeningNotesUseCase>(),
       ),
     );
 }

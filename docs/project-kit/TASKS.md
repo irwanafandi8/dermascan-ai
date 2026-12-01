@@ -47,7 +47,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - Verifikasi: unit test DB & seeding 6 kelas, FK, cascade; `flutter analyze` bersih.
 - [x] **T4.2 Profil + Onboarding + Profile Switcher** | IA (logika), TS (UI) | P0 | D2-D3 | dep: T4.1
   - Verifikasi: profil persisten setelah restart; test ProfileCubit.
-- [ ] **T4.3 Skrining: domain+data+ScreeningBloc** | IA | P0 | D3 | dep: T4.1, T3.1 (mock)
+- [x] **T4.3 Skrining: domain+data+ScreeningBloc** | IA | P0 | D3 | dep: T4.1, T3.1 (mock)
   - Dio multipart sesuai API.md; transaksi 3 tabel; retry tanpa hapus draf.
   - Verifikasi: bloc_test (draft -> loading -> success; failure -> retry -> success); tes parsing semua fixtures.
 - [ ] **T4.4 UI: shell BottomNav, Beranda, Pindai, Form Gejala, Loading, Hasil** | TS | P0 | D3-D4 | dep: T4.3 (kontrak state)
