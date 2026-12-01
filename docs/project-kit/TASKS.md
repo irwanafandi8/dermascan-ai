@@ -20,7 +20,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - Verifikasi: `USE_MOCK_MODELS=true uvicorn app.main:app --host 0.0.0.0 --port 8000`; `curl` health & analyze sesuai fixtures. **Titik integrasi I-1: kontrak dibekukan setelah tiket ini.**
 
 ## Fase 2: Pemodelan AI (D1-D4)
-- [ ] **T2.0 Cache gambar + benchmark kecepatan** | TS | P0 | D1-D2 | dep: T1.3
+- [x] **T2.0 Cache gambar + benchmark kecepatan** | TS | P0 | D1-D2 | dep: T1.3
   - `build_image_cache.py` (224x224), `benchmark_speed.py` (ML_SPEC bagian 7). Putuskan profil training dan catat di `outputs/logs/training_profile.md`.
 - [ ] **T2.1 EDA & cleaning PAD-UFES-20** | NR | P0 | D2 | dep: T1.4
   - `src/tabular/eda_cleaning.py`; grafik `eda_*.png`, `cleaning_log.md` (missing ~35%, outlier age, distribusi 6 kelas, drop kolom terlarang).
