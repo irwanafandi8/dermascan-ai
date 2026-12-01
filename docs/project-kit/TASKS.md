@@ -54,12 +54,12 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - Verifikasi: alur penuh berjalan terhadap server mock; `flutter analyze` 0 error.
 - [x] **T4.5 Riwayat, Detail, Linimasa, edit catatan, hapus** | IA (Cubit), TS (UI) | P0 (daftar/detail/hapus), P1 (linimasa, edit) | D4 | dep: T4.1
   - Verifikasi: uji manual mode pesawat; test HistoryCubit.
-- [ ] **T4.6 Integrasi dengan backend asli + tuning UX** | IA + TS | P0 | D5 | dep: T2.5, T3.2, T4.4
+- [x] **T4.6 Integrasi dengan backend asli + tuning UX** | IA + TS | P0 | D5 | dep: T2.5, T3.2, T4.4
   - Ganti mock -> real, uji di HP fisik, perbaiki mismatch kontrak.
 
 ## Fase 5: Final (D5-D7)
 - [x] **T5.0 Audit sinkronisasi kontrak** | semua | P0 | D5 | dep: T3.3, T4.6 (skill `qa-sync-audit`)
-- [ ] **T5.1 Uji perangkat fisik + Black-Box** | semua | P0 | D5-D6 | dep: T5.0
+- [x] **T5.1 Uji perangkat fisik + Black-Box** | semua | P0 | D5-D6 | dep: T5.0
   - Isi tabel di `TESTING.md` bagian 5; semua FR/NFR lulus atau dicatat sebagai keterbatasan.
 - [ ] **T5.2 APK release + laporan 3 matkul + video demo** | TS (laporan), IA (APK), semua (video) | P0 | D6-D7
   - `flutter build apk --release`; laporan memakai skill `write-report-section` (BAB I-III boleh ditulis paralel mulai D3).
