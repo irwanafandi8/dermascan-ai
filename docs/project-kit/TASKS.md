@@ -27,7 +27,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 - [x] **T2.2 LightGBM + 4 baseline** | NR | P0 (LGBM), P1 (4 baseline) | D2 | dep: T1.3, T2.1
   - `train_lgbm.py`; artefak `lgbm_model.joblib`, `tabular_encoder.joblib`, `feature_schema.json`; `metrics_tabular_comparison.csv/.md`; CM 300 DPI.
   - Verifikasi: skrip sukses; tes paritas tabular (3 baris referensi) tersimpan.
-- [ ] **T2.3 CNN Stage 1 (HAM10000)** | TS | P0 | D2 mulai, selesai D3 pagi | dep: T2.0
+- [x] **T2.3 CNN Stage 1 (HAM10000)** | TS | P0 | D2 mulai, selesai D3 pagi | dep: T2.0
   - `src/cnn/*`, `train_cnn_stage1.py`; jalankan di latar belakang; checkpoint tiap epoch.
   - Verifikasi: `mobilenetv2_ham10000_backbone.keras`, kurva training, CM HAM10000.
 - [ ] **T2.4 CNN Stage 2 (PAD-UFES-20) (+ Direct baseline P1)** | NR | P0 (Two-Stage), P1 (Direct) | D3-D4 | dep: T2.3

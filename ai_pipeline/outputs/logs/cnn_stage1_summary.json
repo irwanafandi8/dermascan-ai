@@ -1,0 +1,57 @@
+{
+  "profile": "cpu_fast",
+  "smoke_test": false,
+  "train_samples": 4159,
+  "val_samples": 2014,
+  "elapsed_minutes": 10.31,
+  "val_accuracy": 0.7463,
+  "val_macro_f1": 0.5413,
+  "val_balanced_accuracy": 0.6053,
+  "per_class": {
+    "akiec": {
+      "precision": 0.383,
+      "recall": 0.5294,
+      "f1": 0.4444,
+      "support": 68
+    },
+    "bcc": {
+      "precision": 0.4795,
+      "recall": 0.7,
+      "f1": 0.5691,
+      "support": 100
+    },
+    "bkl": {
+      "precision": 0.5918,
+      "recall": 0.4244,
+      "f1": 0.4943,
+      "support": 205
+    },
+    "df": {
+      "precision": 0.35,
+      "recall": 0.3182,
+      "f1": 0.3333,
+      "support": 22
+    },
+    "mel": {
+      "precision": 0.4391,
+      "recall": 0.536,
+      "f1": 0.4828,
+      "support": 222
+    },
+    "nv": {
+      "precision": 0.9101,
+      "recall": 0.8467,
+      "f1": 0.8772,
+      "support": 1363
+    },
+    "vasc": {
+      "precision": 0.4412,
+      "recall": 0.8824,
+      "f1": 0.5882,
+      "support": 34
+    }
+  },
+  "backbone_path": "ai_pipeline\\outputs\\checkpoints\\mobilenetv2_ham10000_backbone.keras",
+  "curves_path": "ai_pipeline\\outputs\\figures\\cnn_stage1_curves.png",
+  "cm_path": "ai_pipeline\\outputs\\figures\\cm_cnn_ham10000.png"
+}
