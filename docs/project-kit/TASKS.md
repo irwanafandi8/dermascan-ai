@@ -43,7 +43,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - `tests/test_api.py` sesuai `TESTING.md` bagian 2. Verifikasi: `cd backend_api && pytest -v` 100% lulus (mode mock dan real bila artefak ada).
 
 ## Fase 4: Flutter (D1-D5)
-- [ ] **T4.1 Core: tema, DB 5 tabel, seeder, penyimpanan foto, DioClient, error, DI** | IA | P0 | D2 | dep: T1.2
+- [x] **T4.1 Core: tema, DB 5 tabel, seeder, penyimpanan foto, DioClient, error, DI** | IA | P0 | D2 | dep: T1.2
   - Verifikasi: unit test DB & seeding 6 kelas, FK, cascade; `flutter analyze` bersih.
 - [ ] **T4.2 Profil + Onboarding + Profile Switcher** | IA (logika), TS (UI) | P0 | D2-D3 | dep: T4.1
   - Verifikasi: profil persisten setelah restart; test ProfileCubit.
