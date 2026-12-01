@@ -9,10 +9,10 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 - [x] **T1.2 Scaffold mobile_app/ + dependensi + seed + izin Android** | IA | P0 | D1 | dep: -
   - `pubspec.yaml`: flutter_bloc, equatable, dio, sqflite, path, path_provider, camera, image_picker, flutter_image_compress, get_it, intl, uuid; dev: bloc_test, mocktail, sqflite_common_ffi. Salin `fixtures/diseases_seed.json` ke `assets/seed/`. Manifest: CAMERA, INTERNET, `usesCleartextTraffic` (DESIGN.md bagian 3).
   - Verifikasi: `cd mobile_app && flutter pub get && flutter analyze`.
-- [ ] **T1.3 Seed, class mapping, anti-leakage splits** | NR | P0 | D1 | dep: T1.1, dataset terunduh
+- [x] **T1.3 Seed, class mapping, anti-leakage splits** | NR | P0 | D1 | dep: T1.1, dataset terunduh
   - `src/common/{seed,class_mapping,splits}.py`, `scripts/prepare_splits.py` (ML_SPEC bagian 2; skill `dataset-prepare-validate`).
   - Verifikasi: skrip mencetak irisan `lesion_id`=0 dan `patient_id`=0, distribusi kelas per split, setiap kelas ada di val/test.
-- [ ] **T1.4 Validasi dataset** | NR | P0 | D1 | dep: dataset terunduh
+- [x] **T1.4 Validasi dataset** | NR | P0 | D1 | dep: dataset terunduh
   - `scripts/validate_datasets.py` sesuai `DATA_SPEC.md` bagian 8; perbarui `feature_schema_example.json` bila nilai kolom berbeda.
   - Verifikasi: `outputs/data_validation_report.md` terbentuk, semua cek PASS.
 - [ ] **T3.1 Kerangka FastAPI + health/diseases + MODE MOCK analyze** | NR | P0 | D1 | dep: T1.1
