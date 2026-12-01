@@ -50,7 +50,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 - [x] **T4.3 Skrining: domain+data+ScreeningBloc** | IA | P0 | D3 | dep: T4.1, T3.1 (mock)
   - Dio multipart sesuai API.md; transaksi 3 tabel; retry tanpa hapus draf.
   - Verifikasi: bloc_test (draft -> loading -> success; failure -> retry -> success); tes parsing semua fixtures.
-- [ ] **T4.4 UI: shell BottomNav, Beranda, Pindai, Form Gejala, Loading, Hasil** | TS | P0 | D3-D4 | dep: T4.3 (kontrak state)
+- [x] **T4.4 UI: shell BottomNav, Beranda, Pindai, Form Gejala, Loading, Hasil** | TS | P0 | D3-D4 | dep: T4.3 (kontrak state)
   - Verifikasi: alur penuh berjalan terhadap server mock; `flutter analyze` 0 error.
 - [ ] **T4.5 Riwayat, Detail, Linimasa, edit catatan, hapus** | IA (Cubit), TS (UI) | P0 (daftar/detail/hapus), P1 (linimasa, edit) | D4 | dep: T4.1
   - Verifikasi: uji manual mode pesawat; test HistoryCubit.

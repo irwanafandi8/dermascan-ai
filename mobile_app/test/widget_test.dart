@@ -1,30 +1,75 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:get_it/get_it.dart';
+import 'package:mobile_app/core/database/app_database.dart';
+import 'package:mobile_app/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:mobile_app/features/screening/presentation/bloc/screening_bloc.dart';
+import 'package:mobile_app/injection_container.dart';
 import 'package:mobile_app/main.dart';
+import 'package:sqflite/sqflite.dart';
+
+import 'helpers/test_database.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUpAll(initSqfliteFfi);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets(
+    'DermaScanApp routes to OnboardingPage when empty, then MainShellPage when profile exists',
+    (tester) async {
+      late Directory tmpDir;
+      late GetIt locator;
+      late ProfileCubit profileCubit;
+      late ScreeningBloc screeningBloc;
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      await tester.runAsync(() async {
+        tmpDir = await Directory.systemTemp.createTemp('dermascan_app_');
+        locator = GetIt.asNewInstance();
+        await registerCoreDependencies(
+          locator,
+          apiBaseUrl: 'http://10.0.2.2:8000',
+          databasePath: inMemoryDatabasePath,
+          seedLoader: loadSeedAsset,
+          profilePrefsDirProvider: () async => tmpDir,
+          imageStorageBaseDirProvider: () async => tmpDir,
+        );
+        profileCubit = locator<ProfileCubit>();
+        screeningBloc = locator<ScreeningBloc>();
+        await profileCubit.loadProfiles();
+      });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      await tester.pumpWidget(
+        DermaScanApp(
+          profileCubit: profileCubit,
+          screeningBloc: screeningBloc,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Selamat Datang di DermaScan AI'), findsOneWidget);
+      expect(find.text('Simpan & Mulai'), findsOneWidget);
+
+      await tester.runAsync(() async {
+        await profileCubit.createUserProfile(
+          fullName: 'Tiara Sifani',
+          gender: 'P',
+          birthDate: DateTime(2002, 4, 12),
+        );
+      });
+      await tester.pumpAndSettle();
+
+      expect(find.text('Halo, Tiara Sifani'), findsOneWidget);
+      expect(find.text('Mulai Skrining Kulit'), findsOneWidget);
+      expect(find.text('Beranda'), findsOneWidget);
+      expect(find.text('Pindai'), findsOneWidget);
+      expect(find.text('Riwayat'), findsOneWidget);
+
+      await tester.runAsync(() async {
+        await profileCubit.close();
+        await screeningBloc.close();
+        await locator<AppDatabase>().close();
+        await tmpDir.delete(recursive: true);
+      });
+    },
+  );
 }
