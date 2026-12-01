@@ -15,7 +15,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
 - [x] **T1.4 Validasi dataset** | NR | P0 | D1 | dep: dataset terunduh
   - `scripts/validate_datasets.py` sesuai `DATA_SPEC.md` bagian 8; perbarui `feature_schema_example.json` bila nilai kolom berbeda.
   - Verifikasi: `outputs/data_validation_report.md` terbentuk, semua cek PASS.
-- [ ] **T3.1 Kerangka FastAPI + health/diseases + MODE MOCK analyze** | NR | P0 | D1 | dep: T1.1
+- [x] **T3.1 Kerangka FastAPI + health/diseases + MODE MOCK analyze** | NR | P0 | D1 | dep: T1.1
   - `app/main.py` (lifespan), `core/config.py`, `schemas/`, routers, exception handler format standar, **mock analyze** (API.md bagian 4). Ini membuka kerja paralel Flutter (ADR-08/10).
   - Verifikasi: `USE_MOCK_MODELS=true uvicorn app.main:app --host 0.0.0.0 --port 8000`; `curl` health & analyze sesuai fixtures. **Titik integrasi I-1: kontrak dibekukan setelah tiket ini.**
 
