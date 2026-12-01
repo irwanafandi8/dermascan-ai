@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/history/presentation/cubit/history_cubit.dart';
 import 'features/profile/presentation/cubit/profile_cubit.dart';
 import 'features/profile/presentation/cubit/profile_state.dart';
 import 'features/profile/presentation/pages/onboarding_page.dart';
@@ -20,10 +21,12 @@ class DermaScanApp extends StatelessWidget {
     super.key,
     this.profileCubit,
     this.screeningBloc,
+    this.historyCubit,
   });
 
   final ProfileCubit? profileCubit;
   final ScreeningBloc? screeningBloc;
+  final HistoryCubit? historyCubit;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +43,12 @@ class DermaScanApp extends StatelessWidget {
         else
           BlocProvider<ScreeningBloc>(
             create: (_) => sl<ScreeningBloc>(),
+          ),
+        if (historyCubit != null)
+          BlocProvider<HistoryCubit>.value(value: historyCubit!)
+        else
+          BlocProvider<HistoryCubit>(
+            create: (_) => sl<HistoryCubit>(),
           ),
       ],
       child: MaterialApp(

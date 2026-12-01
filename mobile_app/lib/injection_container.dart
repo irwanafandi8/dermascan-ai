@@ -6,6 +6,11 @@ import 'core/database/app_database.dart';
 import 'core/database/disease_seeder.dart';
 import 'core/network/dio_client.dart';
 import 'core/storage/local_image_storage.dart';
+import 'features/history/data/datasources/history_local_data_source.dart';
+import 'features/history/data/repositories/history_repository_impl.dart';
+import 'features/history/domain/repositories/history_repository.dart';
+import 'features/history/domain/usecases/history_usecases.dart';
+import 'features/history/presentation/cubit/history_cubit.dart';
 import 'features/profile/data/datasources/profile_local_data_source.dart';
 import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
@@ -47,6 +52,7 @@ Future<void> registerCoreDependencies(
 
   _registerProfileFeature(locator, prefsDirProvider: profilePrefsDirProvider);
   _registerScreeningFeature(locator);
+  _registerHistoryFeature(locator);
 }
 
 void _registerProfileFeature(
@@ -112,6 +118,39 @@ void _registerScreeningFeature(GetIt locator) {
       () => ScreeningBloc(
         analyzeAndSaveScreening: locator<AnalyzeAndSaveScreeningUseCase>(),
         updateScreeningNotes: locator<UpdateScreeningNotesUseCase>(),
+      ),
+    );
+}
+
+void _registerHistoryFeature(GetIt locator) {
+  locator
+    ..registerLazySingleton<HistoryLocalDataSource>(
+      () => HistoryLocalDataSourceImpl(
+        appDatabase: locator<AppDatabase>(),
+        imageStorage: locator<LocalImageStorage>(),
+      ),
+    )
+    ..registerLazySingleton<HistoryRepository>(
+      () => HistoryRepositoryImpl(locator<HistoryLocalDataSource>()),
+    )
+    ..registerLazySingleton(() => GetHistoryListUseCase(locator<HistoryRepository>()))
+    ..registerLazySingleton(
+      () => GetHistoryLesionGroupsUseCase(locator<HistoryRepository>()),
+    )
+    ..registerLazySingleton(() => GetLesionTimelineUseCase(locator<HistoryRepository>()))
+    ..registerLazySingleton(() => GetHistoryDetailUseCase(locator<HistoryRepository>()))
+    ..registerLazySingleton(() => UpdateHistoryNotesUseCase(locator<HistoryRepository>()))
+    ..registerLazySingleton(
+      () => DeleteHistoryScreeningUseCase(locator<HistoryRepository>()),
+    )
+    ..registerFactory<HistoryCubit>(
+      () => HistoryCubit(
+        getHistoryList: locator<GetHistoryListUseCase>(),
+        getLesionGroups: locator<GetHistoryLesionGroupsUseCase>(),
+        getLesionTimeline: locator<GetLesionTimelineUseCase>(),
+        getHistoryDetail: locator<GetHistoryDetailUseCase>(),
+        updateHistoryNotes: locator<UpdateHistoryNotesUseCase>(),
+        deleteHistoryScreening: locator<DeleteHistoryScreeningUseCase>(),
       ),
     );
 }

@@ -52,7 +52,7 @@ Legenda: **Prio** P0 wajib / P1 diharapkan / P2 bonus. **Owner**: IA=Irwan, NR=N
   - Verifikasi: bloc_test (draft -> loading -> success; failure -> retry -> success); tes parsing semua fixtures.
 - [x] **T4.4 UI: shell BottomNav, Beranda, Pindai, Form Gejala, Loading, Hasil** | TS | P0 | D3-D4 | dep: T4.3 (kontrak state)
   - Verifikasi: alur penuh berjalan terhadap server mock; `flutter analyze` 0 error.
-- [ ] **T4.5 Riwayat, Detail, Linimasa, edit catatan, hapus** | IA (Cubit), TS (UI) | P0 (daftar/detail/hapus), P1 (linimasa, edit) | D4 | dep: T4.1
+- [x] **T4.5 Riwayat, Detail, Linimasa, edit catatan, hapus** | IA (Cubit), TS (UI) | P0 (daftar/detail/hapus), P1 (linimasa, edit) | D4 | dep: T4.1
   - Verifikasi: uji manual mode pesawat; test HistoryCubit.
 - [ ] **T4.6 Integrasi dengan backend asli + tuning UX** | IA + TS | P0 | D5 | dep: T2.5, T3.2, T4.4
   - Ganti mock -> real, uji di HP fisik, perbaiki mismatch kontrak.
