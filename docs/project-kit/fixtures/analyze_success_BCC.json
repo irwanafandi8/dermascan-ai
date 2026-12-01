@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "inference_time_ms": 412,
+  "fusion_weights": { "cnn": 0.65, "lgbm": 0.35 },
+  "primary_prediction": {
+    "disease_code": "BCC",
+    "disease_name": "Basal Cell Carcinoma",
+    "severity_level": "TINGGI",
+    "cnn_confidence": 82.40,
+    "lgbm_confidence": 71.20,
+    "final_confidence": 78.48,
+    "description": "Jenis kanker kulit yang paling umum, tumbuh lambat pada area yang sering terpapar sinar matahari dan jarang menyebar, namun perlu ditangani.",
+    "initial_recommendation": "Disarankan segera berkonsultasi dengan dokter spesialis kulit (Sp.KK/Sp.DVE) untuk pemeriksaan langsung."
+  },
+  "top_predictions": [
+    { "rank_order": 1, "disease_code": "BCC", "disease_name": "Basal Cell Carcinoma", "severity_level": "TINGGI", "cnn_prob": 82.40, "lgbm_prob": 71.20, "fusion_prob": 78.48 },
+    { "rank_order": 2, "disease_code": "SCC", "disease_name": "Squamous Cell Carcinoma", "severity_level": "TINGGI", "cnn_prob": 11.10, "lgbm_prob": 18.50, "fusion_prob": 13.69 },
+    { "rank_order": 3, "disease_code": "ACK", "disease_name": "Actinic Keratosis", "severity_level": "SEDANG", "cnn_prob": 4.20, "lgbm_prob": 6.80, "fusion_prob": 5.11 }
+  ],
+  "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+}

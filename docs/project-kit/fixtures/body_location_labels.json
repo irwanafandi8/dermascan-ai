@@ -1,0 +1,6 @@
+{
+  "FACE": "Wajah", "ARM": "Lengan Atas", "FOREARM": "Lengan Bawah", "CHEST": "Dada",
+  "BACK": "Punggung", "ABDOMEN": "Perut", "NECK": "Leher", "SCALP": "Kulit Kepala",
+  "EAR": "Telinga", "NOSE": "Hidung", "LIP": "Bibir", "HAND": "Tangan",
+  "THIGH": "Paha", "FOOT": "Kaki"
+}

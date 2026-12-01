@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "inference_time_ms": 355,
+  "fusion_weights": { "cnn": 0.65, "lgbm": 0.35 },
+  "primary_prediction": {
+    "disease_code": "NEV",
+    "disease_name": "Melanocytic Nevus (Tahi Lalat)",
+    "severity_level": "RENDAH",
+    "cnn_confidence": 74.40,
+    "lgbm_confidence": 66.00,
+    "final_confidence": 71.46,
+    "description": "Tahi lalat, kumpulan sel pigmen yang umumnya jinak.",
+    "initial_recommendation": "Umumnya jinak. Pantau berkala bila ada perubahan bentuk, warna, atau ukuran (aturan ABCDE) melalui fitur Riwayat, dan periksakan bila berubah."
+  },
+  "top_predictions": [
+    { "rank_order": 1, "disease_code": "NEV", "disease_name": "Melanocytic Nevus (Tahi Lalat)", "severity_level": "RENDAH", "cnn_prob": 74.40, "lgbm_prob": 66.00, "fusion_prob": 71.46 },
+    { "rank_order": 2, "disease_code": "SEK", "disease_name": "Seborrheic Keratosis", "severity_level": "RENDAH", "cnn_prob": 15.00, "lgbm_prob": 20.00, "fusion_prob": 16.75 },
+    { "rank_order": 3, "disease_code": "ACK", "disease_name": "Actinic Keratosis", "severity_level": "SEDANG", "cnn_prob": 5.20, "lgbm_prob": 8.00, "fusion_prob": 6.18 }
+  ],
+  "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+}

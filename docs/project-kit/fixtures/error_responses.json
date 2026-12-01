@@ -1,0 +1,7 @@
+{
+  "400": { "status": "error", "error_code": "INVALID_IMAGE_FORMAT", "message": "Format gambar tidak didukung. Harap gunakan file JPG atau PNG." },
+  "413": { "status": "error", "error_code": "IMAGE_TOO_LARGE", "message": "Ukuran foto melebihi 5 MB. Silakan ambil ulang atau pilih foto lain." },
+  "422": { "status": "error", "error_code": "VALIDATION_ERROR", "message": "Data gejala tidak valid. Periksa kembali isian formulir.", "details": [{ "field": "age", "issue": "harus 0-120" }] },
+  "503": { "status": "error", "error_code": "MODEL_NOT_READY", "message": "Model AI belum siap. Coba beberapa saat lagi." },
+  "500": { "status": "error", "error_code": "INFERENCE_ERROR", "message": "Terjadi kesalahan saat analisis. Silakan coba lagi." }
+}

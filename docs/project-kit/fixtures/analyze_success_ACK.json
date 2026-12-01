@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "inference_time_ms": 388,
+  "fusion_weights": { "cnn": 0.65, "lgbm": 0.35 },
+  "primary_prediction": {
+    "disease_code": "ACK",
+    "disease_name": "Actinic Keratosis",
+    "severity_level": "SEDANG",
+    "cnn_confidence": 61.30,
+    "lgbm_confidence": 48.90,
+    "final_confidence": 56.96,
+    "description": "Lesi pra-kanker berupa bercak kasar dan bersisik akibat paparan sinar UV jangka panjang, umumnya di wajah, telinga, tangan, atau area lain yang sering terpapar matahari.",
+    "initial_recommendation": "Disarankan berkonsultasi dengan dokter kulit untuk evaluasi. Gunakan tabir surya SPF 30 atau lebih dan hindari paparan matahari berlebihan."
+  },
+  "top_predictions": [
+    { "rank_order": 1, "disease_code": "ACK", "disease_name": "Actinic Keratosis", "severity_level": "SEDANG", "cnn_prob": 61.30, "lgbm_prob": 48.90, "fusion_prob": 56.96 },
+    { "rank_order": 2, "disease_code": "SEK", "disease_name": "Seborrheic Keratosis", "severity_level": "RENDAH", "cnn_prob": 20.00, "lgbm_prob": 25.00, "fusion_prob": 21.75 },
+    { "rank_order": 3, "disease_code": "BCC", "disease_name": "Basal Cell Carcinoma", "severity_level": "TINGGI", "cnn_prob": 8.60, "lgbm_prob": 15.00, "fusion_prob": 10.84 }
+  ],
+  "medical_disclaimer": "Hasil ini merupakan skrining awal berbasis kecerdasan buatan dan bukan merupakan diagnosis medis resmi dokter."
+}

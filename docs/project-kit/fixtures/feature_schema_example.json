@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "class_order": ["ACK", "BCC", "MEL", "NEV", "SCC", "SEK"],
+  "numeric_features": ["age"],
+  "categorical_features": ["gender", "region", "itch", "hurt", "grew", "bleed", "changed", "elevation"],
+  "missing_token": "UNK",
+  "api_to_model_mapping": {
+    "age": "age",
+    "gender": { "L": "MALE", "P": "FEMALE" },
+    "body_location": "region",
+    "is_itching": "itch", "is_painful": "hurt", "is_growing": "grew",
+    "is_bleeding": "bleed", "is_changed": "changed", "is_elevated": "elevation",
+    "binary_encoding": { "0": "False", "1": "True" }
+  },
+  "forbidden_columns": ["biopsed", "patient_id", "lesion_id", "img_id", "diagnostic", "diameter_1", "diameter_2", "smoke", "drink", "background_father", "background_mother", "pesticide", "skin_cancer_history", "cancer_history", "has_piped_water", "has_sewage_system", "fitspatrick"],
+  "note": "Nilai 'True'/'False'/'UNK' dan 'MALE'/'FEMALE' HARUS diverifikasi terhadap metadata.csv aktual pada T2.1; sesuaikan file ini jika berbeda."
+}
