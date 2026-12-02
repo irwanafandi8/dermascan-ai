@@ -7,7 +7,7 @@
 |---|---|
 | **Tanggal Uji** | `2026-12-02` (timestamp tangkapan layar: `03:57` – `04:07 WIB`) |
 | **Penguji** | Irwan Afandi (Tim DermaScan AI) |
-| **Perangkat Android & Versi OS** | `TBD` *(isi merk/tipe HP & versi Android aktual sebelum finalisasi laporan T5.2)* |
+| **Perangkat Android & Versi OS** | `Samsung Galaxy A25 5G` — `Android 16` |
 | **IP Laptop / Server FastAPI** | `http://10.28.91.44:8000` |
 | **Mode Backend (`real` / `mock`)** | `real` (MobileNetV2 Two-Stage + LightGBM + Late Fusion `w_cnn=0.50, w_lgbm=0.50`) |
 | **Versi APK** | `1.0.0+1` (`app-release.apk`, 53,9 MB) |

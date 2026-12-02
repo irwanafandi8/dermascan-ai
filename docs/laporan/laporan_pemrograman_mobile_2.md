@@ -23,9 +23,9 @@
 
 Penyakit kulit merupakan salah satu masalah kesehatan yang memiliki prevalensi tinggi di masyarakat luas, mulai dari lesi jinak yang tidak berbahaya hingga keganasan kulit seperti *Basal Cell Carcinoma* (BCC), *Squamous Cell Carcinoma* (SCC), dan *Melanoma* (MEL). Deteksi dini pada kelainan kulit sangat menentukan tingkat keberhasilan penanganan medis, khususnya untuk lesi kanker kulit yang dapat berkembang cepat apabila terlambat ditangani. Namun, keterbatasan akses terhadap dokter spesialis kulit (Sp.KK/Sp.DVE), biaya konsultasi, serta rendahnya kesadaran masyarakat untuk memantau perubahan lesi secara berkala sering kali menyebabkan keterlambatan pemeriksaan awal.
 
-Perkembangan teknologi perangkat bergerak (*mobile computing*) dan kecerdasan buatan (*artificial intelligence*) membuka peluang menghadirkan alat bantu skrining awal langsung di genggaman pengguna melalui ponsel pintar (*smartphone*). Pendekatan konvensional pada aplikasi skrining kulit umumnya hanya mengandalkan analisis visual dari satu foto menggunakan *Convolutional Neural Network* (CNN). Akan tetapi, klasifikasi berbasis citra tunggal pada kamera ponsel rentan terhadap variasi pencahayaan, sudut pengambilan gambar, jarak fokus, serta kemiripan visual antarjenis penyakit kulit (misalnya antara lesi prakanker *Actinic Keratosis* dan karsinoma sel skuamosa).
+Perkembangan teknologi perangkat bergerak (*mobile computing*) dan kecerdasan buatan (*artificial intelligence*) membuka peluang menghadirkan alat bantu skrining awal langsung di genggaman pengguna melalui ponsel pintar (*smartphone*). Penelitian terdahulu membuktikan bahwa *Convolutional Neural Network* (CNN) mampu mencapai performa klasifikasi kanker kulit yang kompetitif dengan dermatolog pada citra klinis (Esteva et al., 2017; Rizqya et al., 2025). Berbagai studi nasional juga mengonfirmasi efektivitas arsitektur ringan berbasis MobileNet untuk klasifikasi kelainan kulit pada citra medis maupun wajah (Anjani et al., 2026; Herimanto et al., 2024; Sari & Irawan, 2026), serta keunggulan CNN dibandingkan metode klasik seperti SVM pada sistem klasifikasi penyakit kulit berbasis web (Kushartanto et al., 2024). Akan tetapi, klasifikasi berbasis citra tunggal pada kamera ponsel tetap rentan terhadap variasi pencahayaan, sudut pengambilan gambar, jarak fokus, serta kemiripan visual antarjenis penyakit kulit (misalnya antara lesi prakanker *Actinic Keratosis* dan karsinoma sel skuamosa).
 
-Dalam praktik klinis dermatologi, penilaian awal dokter tidak hanya didasarkan pada tampilan visual lesi, melainkan juga mempertimbangkan data gejala klinis pasien seperti usia, jenis kelamin, lokasi tubuh, rasa gatal, nyeri, pembesaran ukuran, perdarahan, perubahan bentuk/warna, serta elevasi permukaan kulit (Pacheco et al., 2020). Oleh karena itu, penggabungan informasi visual citra menggunakan CNN (*MobileNetV2* dengan *two-stage transfer learning* dari dataset HAM10000 ke PAD-UFES-20) dan informasi gejala klinis tabular menggunakan *LightGBM* melalui strategi *Multimodal Late Fusion* berpotensi meningkatkan ketepatan triase awal dibandingkan model unimodal.
+Dalam praktik klinis dermatologi, penilaian awal dokter tidak hanya didasarkan pada tampilan visual lesi, melainkan juga mempertimbangkan data gejala klinis pasien seperti usia, jenis kelamin, lokasi tubuh, rasa gatal, nyeri, pembesaran ukuran, perdarahan, perubahan bentuk/warna, serta elevasi permukaan kulit (Pacheco et al., 2020; Pacheco & Krohling, 2020). Oleh karena itu, penggabungan informasi visual citra menggunakan CNN (*MobileNetV2* dengan *two-stage transfer learning* dari dataset HAM10000 ke PAD-UFES-20) dan informasi gejala klinis tabular menggunakan *LightGBM* melalui strategi *Multimodal Late Fusion* berpotensi meningkatkan ketepatan triase awal dibandingkan model unimodal.
 
 Dari sisi rekayasa perangkat lunak *mobile*, penerapan sistem skrining kesehatan menuntut arsitektur aplikasi yang terstruktur, mudah dipelihara, responsif, aman terhadap privasi pengguna, serta tetap dapat diakses tanpa koneksi internet (*offline-first*) untuk melihat riwayat kesehatan. Penggunaan *framework* Flutter dengan penerapan *Clean Architecture* tiga lapis (*domain*, *data*, *presentation*), manajemen *state* reaktif berbasis BLoC/Cubit (`flutter_bloc`), penyimpanan lokal terstruktur menggunakan SQLite dalam bentuk Normal Ketiga (3NF) via `sqflite`, serta komunikasi jaringan *stateless* melalui `dio` ke server FastAPI menjadi solusi teknis yang tepat untuk menjembatani kebutuhan medis dan kualitas perangkat lunak.
 
@@ -69,7 +69,7 @@ Tujuan dari pengembangan proyek DermaScan AI adalah:
 
 ### 2.1 Aplikasi Mobile dan Framework Flutter
 
-Flutter adalah *UI toolkit* sumber terbuka yang dikembangkan oleh Google untuk membangun aplikasi terkompilasi secara *native* untuk *mobile*, web, dan desktop dari satu basis kode menggunakan bahasa pemrograman Dart (Google, 2024) `[Perlu verifikasi URL/metadata referensi resmi di Mendeley]`. Keunggulan utama Flutter meliputi mekanisme *rendering* grafis mandiri melalui mesin Impeller/Skia yang menjamin konsistensi antarmuka lintas perangkat Android, arsitektur berbasis *widget* deklaratif, serta ekosistem paket yang matang untuk akses perangkat keras seperti `camera`, `image_picker`, `flutter_image_compress`, dan `sqflite`.
+Flutter adalah *UI toolkit* sumber terbuka yang dikembangkan oleh Google untuk membangun aplikasi terkompilasi secara *native* untuk *mobile*, web, dan desktop dari satu basis kode menggunakan bahasa pemrograman Dart. Keunggulan utama Flutter meliputi mekanisme *rendering* grafis mandiri melalui mesin Impeller/Skia yang menjamin konsistensi antarmuka lintas perangkat Android, arsitektur berbasis *widget* deklaratif, serta ekosistem paket yang matang untuk akses perangkat keras seperti `camera`, `image_picker`, `flutter_image_compress`, dan `sqflite`.
 
 ### 2.2 Clean Architecture dan State Management BLoC/Cubit
 
@@ -82,13 +82,13 @@ Untuk mengelola alur *state* secara terprediksi dan mudah diuji, digunakan pusta
 
 ### 2.3 Basis Data Lokal SQLite (3NF) dan Prinsip Offline-First
 
-SQLite merupakan mesin basis data relasional *embedded* yang ringan, mendukung transaksi ACID (*Atomicity, Consistency, Isolation, Durability*), dan tidak memerlukan server basis data terpisah. Pada Flutter, akses SQLite dilakukan melalui plugin `sqflite`. Perancangan skema dalam **Bentuk Normal Ketiga (3NF)** bertujuan menghilangkan redundansi data dan anomali pembaruan dengan memastikan setiap atribut non-kunci bergantung sepenuhnya hanya pada kunci utama (*primary key*) tanpa ketergantungan transitif (Silberschatz et al., 2020) `[Perlu verifikasi edisi/metadata di Mendeley]`.
+SQLite merupakan mesin basis data relasional *embedded* yang ringan, mendukung transaksi ACID (*Atomicity, Consistency, Isolation, Durability*), dan tidak memerlukan server basis data terpisah. Pada Flutter, akses SQLite dilakukan melalui plugin `sqflite`. Perancangan skema dalam **Bentuk Normal Ketiga (3NF)** bertujuan menghilangkan redundansi data dan anomali pembaruan dengan memastikan setiap atribut non-kunci bergantung sepenuhnya hanya pada kunci utama (*primary key*) tanpa ketergantungan transitif.
 
 Dalam arsitektur *offline-first*, perangkat lokal menjadi sumber kebenaran utama (*source of truth*) bagi data pengguna seperti profil dan riwayat skrining. Koneksi jaringan hanya dibutuhkan saat melakukan inferensi AI ke server, sementara seluruh operasi baca, tambah catatan, linimasa, dan hapus riwayat tetap beroperasi penuh ketika perangkat berada dalam mode pesawat (*airplane mode*).
 
 ### 2.4 REST API Stateless dengan FastAPI dan Protokol Multipart
 
-*Representational State Transfer* (REST) dengan sifat *stateless* mengharuskan setiap permintaan HTTP dari klien memuat seluruh informasi yang dibutuhkan server tanpa menyimpan sesi atau berkas pengguna di server (Fielding, 2000) `[Perlu verifikasi metadata di Mendeley]`. FastAPI merupakan *framework* web Python asinkron berkinerja tinggi berbasis standar OpenAPI dan validasi skema Pydantic. Untuk pengiriman kombinasi berkas biner (foto lesi kulit) dan data teks terstruktur (gejala klinis), protokol `multipart/form-data` digunakan oleh klien `dio` di Flutter dan diproses secara *in-memory* (`io.BytesIO`) oleh FastAPI sehingga tidak meninggalkan jejak foto pada penyimpanan server.
+*Representational State Transfer* (REST) dengan sifat *stateless* mengharuskan setiap permintaan HTTP dari klien memuat seluruh informasi yang dibutuhkan server tanpa menyimpan sesi atau berkas pengguna di server. FastAPI merupakan *framework* web Python asinkron berkinerja tinggi berbasis standar OpenAPI dan validasi skema Pydantic. Untuk pengiriman kombinasi berkas biner (foto lesi kulit) dan data teks terstruktur (gejala klinis), protokol `multipart/form-data` digunakan oleh klien `dio` di Flutter dan diproses secara *in-memory* (`io.BytesIO`) oleh FastAPI sehingga tidak meninggalkan jejak foto pada penyimpanan server.
 
 ### 2.5 Klasifikasi Citra Medis (CNN MobileNetV2 dan Transfer Learning)
 
@@ -116,7 +116,7 @@ Penelitian ini memanfaatkan dua dataset publik dermatologi yang saling melengkap
 
 Jaminan mutu perangkat lunak dilakukan melalui dua pendekatan komplementer:
 1. **Pengujian Otomatis (*Automated Testing*):** Mencakup *unit test* untuk logika bisnis dan basis data lokal (`sqflite_common_ffi`), *BLoC/Cubit test* (`bloc_test`, `mocktail`) untuk memverifikasi transisi *state*, *widget test* untuk validasi antarmuka, serta *API integration test* (`pytest`) pada *backend*.
-2. **Pengujian *Black-Box*:** Pengujian fungsional dari sudut pandang pengguna akhir tanpa memeriksa struktur kode internal, dilakukan langsung pada perangkat Android fisik untuk memvalidasi seluruh kebutuhan fungsional (FR) dan non-fungsional (NFR) dalam kondisi jaringan nyata (Pressman & Maxim, 2020) `[Perlu verifikasi edisi/metadata di Mendeley]`.
+2. **Pengujian *Black-Box*:** Pengujian fungsional dari sudut pandang pengguna akhir tanpa memeriksa struktur kode internal, dilakukan langsung pada perangkat Android fisik untuk memvalidasi seluruh kebutuhan fungsional (FR) dan non-fungsional (NFR) dalam kondisi jaringan nyata.
 
 ---
 
@@ -252,14 +252,25 @@ Aplikasi **DermaScan AI** berhasil diimplementasikan secara lengkap pada `mobile
 - **Versi & Ukuran:** Versi `1.0.0+1`, ukuran **53,9 MB**.
 - **Audit Sinkronisasi Lintas Modul (`T5.0`):** 12/12 poin audit lulus (`0` ketidakcocokan urutan 6 kelas kanonis, nama field multipart, skala skor 0–100, serta `0` pelanggaran impor `dio`/`sqflite` di `domain/` dan `presentation/`).
 
-Rangkaian tangkapan layar aktual implementasi antarmuka pada perangkat Android fisik tersimpan di `docs/screenshots/testing manual/` (21 berkas `.jpeg`):
-- **Onboarding & Multi-Profil:** `1_halaman awal Selamat Datang dan buat profil.jpeg`, `2_Isi Data Diri.jpeg`, `3_Beranda.jpeg`, `4_Ubah Profil.jpeg`, `5_Tambah Profil Baru.jpeg`, `6_Berhasil Tambah Profil Baru.jpeg`.
-- **Akuisisi Foto & Formulir Gejala:** `8_Klik Pindai Icon Kamera di menu tengah halaman_dan Izin pengambilan gambar.jpeg`, `9_Pilih gambar dari galeri.jpeg`, `10_Gambar dipilih.jpeg`, `11_Form Gejala Klinis untuk gambar dari galeri(1).jpeg`, `12_Form Gejala Klinis untuk gambar dari galeri(2).jpeg`, `14_Pindai menggunakan kamera.jpeg`, `15_Form Gejala Klinis untuk gambar dari kamera.jpeg`.
-- **Hasil Skrining Multimodal Real:** `13_Hasil Skrining Awal untuk gambar dari galeri.jpeg` dan `16_Hasil Skrining Awal untuk gambar dari kamera.jpeg`.
-- **Riwayat & Detail Offline:** `7_Cek Riwayat Masih Kosong.jpeg`, `17_Cek Riwayat Skrining.jpeg`, `18_Detail Riwayat Skrining untuk gambar kamera.jpeg`, `19_Detail Riwayat Skrining untuk gambar galeri.jpeg`.
-- **Error Recovery & Retry:** `20_Proses Analisis Skrining ketika Uvicorn dimatikan dulu.jpeg` dan `21_Hasil Analisis Skrining ketika Uvicorn dihidupkan lagi dan klik coba lagi.jpeg`.
+Rangkaian tangkapan layar aktual implementasi antarmuka pada perangkat Android fisik (**Samsung Galaxy A25 5G — Android 16**) tersimpan di `docs/screenshots/testing manual/` (21 berkas `.jpeg`), dengan representasi alur utama ditampilkan pada Gambar 4.1 hingga Gambar 4.8 di bawah ini:
 
-*(Catatan penyalinan ke Word: Sisipkan gambar tangkapan layar dari `docs/screenshots/testing manual/` secara berurutan pada subbab ini sesuai nomor gambar pada template laporan.)*
+![Gambar 4.1 Halaman Onboarding Selamat Datang dan Pembuatan Profil Awal](../screenshots/testing manual/1_halaman awal Selamat Datang dan buat profil.jpeg)
+
+![Gambar 4.2 Halaman Beranda DermaScan AI dan Navigasi Utama](../screenshots/testing manual/3_Beranda.jpeg)
+
+![Gambar 4.3 Manajemen Multi-Profil pada Profile Switcher](../screenshots/testing manual/6_Berhasil Tambah Profil Baru.jpeg)
+
+![Gambar 4.4 Layar Pindai Kamera dengan Kotak Fokus dan Toggle Flash](../screenshots/testing manual/14_Pindai menggunakan kamera.jpeg)
+
+![Gambar 4.5 Formulir Gejala Klinis dan Lokasi Tubuh](../screenshots/testing manual/11_Form Gejala Klinis untuk gambar dari galeri(1).jpeg)
+
+![Gambar 4.6 Hasil Skrining Awal Multimodal Real (Galeri — BCC 47,72%, 1081 ms)](../screenshots/testing manual/13_Hasil Skrining Awal untuk gambar dari galeri.jpeg)
+
+![Gambar 4.7 Daftar Riwayat Skrining Lokal Offline-First (SQLite 3NF)](../screenshots/testing manual/17_Cek Riwayat Skrining.jpeg)
+
+![Gambar 4.8 Dialog Pemulihan Error Jaringan saat Server Tidak Terjangkau](../screenshots/testing manual/20_Proses Analisis Skrining ketika Uvicorn dimatikan dulu.jpeg)
+
+![Gambar 4.9 Hasil Pemulihan Retry (Coba Lagi) Tanpa Menghapus Draf (NEV 42,12%, 87 ms)](../screenshots/testing manual/21_Hasil Analisis Skrining ketika Uvicorn dihidupkan lagi dan klik coba lagi.jpeg)
 
 ### 4.2 Hasil Evaluasi Model AI Multimodal yang Diintegrasikan
 
@@ -309,7 +320,9 @@ Tabel 4.2 menunjukkan perbandingan kinerja CNN Direct, CNN Two-Stage, LightGBM, 
 | `SCC` | 35 | 0.5484 | 0.4857 | 0.5152 | Risiko Tinggi |
 | `SEK` | 33 | 0.6774 | 0.6364 | 0.6562 | Risiko Rendah |
 
-Hasil evaluasi membuktikan dua peningkatan kunci: (1) *Two-Stage Transfer Learning* meningkatkan Test Macro F1 CNN sebesar `+0.0582` dibanding *Direct ImageNet* (`0.4951 -> 0.5533`) dan meningkatkan Mean Cancer Recall dari `0.4109` menjadi `0.6039`; (2) **Multimodal Late Fusion** mengungguli seluruh model unimodal dengan **Test Accuracy `76,54%`**, **Test Macro F1 `0,6880`**, dan **Mean Cancer Recall `0,6963`** (`+0,0924` di atas CNN Two-Stage dan `+0,1014` di atas LightGBM). Visualisasi *Confusion Matrix* 300 DPI tersedia pada `ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png`, `cm_cnn_pad_ufes.png`, dan `cm_lgbm_pad_ufes.png`.
+Hasil evaluasi membuktikan dua peningkatan kunci: (1) *Two-Stage Transfer Learning* meningkatkan Test Macro F1 CNN sebesar `+0.0582` dibanding *Direct ImageNet* (`0.4951 -> 0.5533`) dan meningkatkan Mean Cancer Recall dari `0.4109` menjadi `0.6039`; (2) **Multimodal Late Fusion** mengungguli seluruh model unimodal dengan **Test Accuracy `76,54%`**, **Test Macro F1 `0,6880`**, dan **Mean Cancer Recall `0,6963`** (`+0,0924` di atas CNN Two-Stage dan `+0,1014` di atas LightGBM). Visualisasi *Confusion Matrix* 300 DPI model akhir ditampilkan pada Gambar 4.10.
+
+![Gambar 4.10 Confusion Matrix Multimodal Late Fusion pada Held-Out Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png)
 
 ### 4.3 Hasil Pengujian Otomatis (Flutter dan Backend API)
 
@@ -320,7 +333,7 @@ Sebelum pengujian perangkat fisik, seluruh modul diuji secara otomatis dengan ha
 
 ### 4.4 Hasil Pengujian Black-Box pada Perangkat Android Fisik (`BB-01` – `BB-16`)
 
-Pengujian *Black-Box* dilakukan langsung pada APK *release* (`1.0.0+1`) yang terpasang di perangkat Android fisik *(merk/tipe HP & versi OS: `TBD` — dilengkapi sebelum finalisasi `.docx`)* dan terhubung ke server FastAPI mode **real** pada alamat `http://10.28.91.44:8000` (tanggal uji `2026-12-02`, pukul `03:57–04:07 WIB`). Rincian hasil berdasarkan `docs/blackbox_test_sheet.md` dirangkum pada Tabel 4.4 dan Tabel 4.5.
+Pengujian *Black-Box* dilakukan langsung pada APK *release* (`1.0.0+1`) yang terpasang di perangkat Android fisik **Samsung Galaxy A25 5G (Android 16)** dan terhubung ke server FastAPI mode **real** pada alamat `http://10.28.91.44:8000` (tanggal uji `2026-12-02`, pukul `03:57–04:07 WIB`). Rincian hasil berdasarkan `docs/blackbox_test_sheet.md` dirangkum pada Tabel 4.4 dan Tabel 4.5.
 
 **Tabel 4.4 Rekapitulasi Pengujian Black-Box Perangkat Fisik (`BB-01` – `BB-16`)**
 
@@ -378,27 +391,33 @@ Meskipun integrasi teknis berjalan baik, beberapa **keterbatasan ilmiah dan tekn
 
 1. **Penambahan Kelas Kulit Sehat & Validasi Populasi Lokal:** Penelitian lanjutan disarankan menambahkan kelas kulit normal (*healthy skin*) serta melakukan pengumpulan dan validasi data citra lesi kulit pada populasi Indonesia bersama dokter spesialis kulit (Sp.KK/Sp.DVE) guna mengurangi bias populasi dan memperbaiki stabilitas metrik kelas minoritas (`MEL` dan `SCC`).
 2. **Inferensi *On-Device* (TensorFlow Lite):** Untuk menghilangkan ketergantungan pada server lokal saat inferensi, model CNN MobileNetV2 dapat dikonversi dan dikuantisasi ke format TensorFlow Lite (`.tflite`) agar proses klasifikasi dapat berjalan langsung di perangkat Android.
-3. **Pelengkapan Bukti Pengujian Fisik Pra-Rilis:** Sebelum publikasi atau sidang akhir, disarankan melengkapi identitas perangkat uji (`TBD` pada lembar *Black-Box*), mengambil tangkapan layar khusus cabang penolakan izin kamera (`BB-05`) dan validasi lokasi kosong (`BB-06`), serta melakukan pengukuran 10 permintaan beruntun *end-to-end* langsung dari perangkat Android untuk mencatat nilai p95 jaringan Wi-Fi.
+3. **Pelengkapan Bukti Pengujian Fisik Pra-Rilis:** Sebelum publikasi atau sidang akhir, disarankan mengambil tangkapan layar khusus cabang penolakan izin kamera (`BB-05`) dan validasi lokasi kosong (`BB-06`) pada Samsung Galaxy A25 5G, serta melakukan pengukuran 10 permintaan beruntun *end-to-end* langsung dari perangkat Android untuk mencatat nilai p95 jaringan Wi-Fi.
 4. **Penguatan Keamanan Komunikasi Produksi:** Pada skenario *deployment* publik di luar jaringan lokal, komunikasi HTTP perlu ditingkatkan menggunakan HTTPS (TLS) dengan manajemen sertifikat yang aman serta pembatasan laju permintaan (*rate limiting*) pada *backend* FastAPI.
 
 ---
 
 ## DAFTAR PUSTAKA
 
-Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Disertasi doktoral, University of California, Irvine]. `[Perlu verifikasi URL/metadata di Mendeley]`
+Anjani, I. A. D. P., Bimantoro, F., & Akhyar, H. (2026). Klasifikasi Citra Kelainan Kulit Menggunakan ResNet50 dan MobileNetV2 pada Dataset HAM10000. *Jurnal Teknologi Informasi, Komputer, dan Aplikasinya (JTIKA)*, 8(2), 167–180. https://doi.org/10.29303/jtika.v8i2.612
 
-Google. (2024). *Flutter documentation: Architectural overview and state management*. https://docs.flutter.dev/ `[Perlu verifikasi tanggal akses di Mendeley]`
+Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S. M., Blau, H. M., & Thrun, S. (2017). Dermatologist-level classification of skin cancer with deep neural networks. *Nature*, 542(7639), 115–118. https://doi.org/10.1038/nature21056
+
+Herimanto, Dharma, A. S., Amalia, J., Largo, D., & Sihite, C. A. P. (2024). Performance Analysis of MobileNetV3-based Convolutional Neural Network for Facial Skin Disorder Classification. *Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)*, 8(6), 701–709. https://doi.org/10.29207/resti.v8i6.5982
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 3146–3154.
 
+Kushartanto, A. I., Fauziah, F., & Aldisa, R. T. (2024). Comparison of CNN and SVM Methods on Web-based Skin Disease Classification Process. *Sinkron: Jurnal dan Penelitian Teknik Informatika*, 8(2), 778–788. https://doi.org/10.33395/sinkron.v8i2.13349
+
 Martin, R. C. (2017). *Clean Architecture: A craftsman's guide to software structure and design*. Prentice Hall.
+
+Pacheco, A. G. C., & Krohling, R. A. (2020). The impact of patient clinical information on automated skin cancer detection. *Computers in Biology and Medicine*, 116, 103545. https://doi.org/10.1016/j.compbiomed.2019.103545
 
 Pacheco, A. G. C., Lima, G. R., Salomão, A. S., Krohling, B., Biral, I. P., de Angelo, G. G., Alves Jr, F. C. R., Esgario, J. G. M., Simora, A. C., Castro, P. B. C., Rodrigues, F. B., Frasson, P. H. L., Krohling, R. A., Knidel, H., Santos, M. C. S., do Espírito Santo, R. B., Macedo, T. L. S. G., Canuto, T. R. P., & de Barros, L. F. S. (2020). PAD-UFES-20: A skin lesion dataset composed of patient data and clinical images collected from smartphones. *Data in Brief*, 32, 106221. https://doi.org/10.1016/j.dib.2020.106221
 
-Pressman, R. S., & Maxim, B. R. (2020). *Software engineering: A practitioner's approach* (9th ed.). McGraw-Hill Education. `[Perlu verifikasi metadata edisi di Mendeley]`
+Rizqya, A. I., Anggadimas, N. M., & Misdram, M. (2025). Deteksi Penyakit Kulit dengan Metode Convolutional Neural Network Menggunakan Arsitektur VGG19. *Jurnal Teknologi Terpadu*, 11(2), 87–93. https://doi.org/10.54914/jtt.v11i2.1900
 
 Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 4510–4520. https://doi.org/10.1109/CVPR.2018.00474
 
-Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). *Database system concepts* (7th ed.). McGraw-Hill Education. `[Perlu verifikasi metadata edisi di Mendeley]`
+Sari, D. P., & Irawan, B. (2026). Implementasi CNN MobileNetV2 untuk Klasifikasi Kanker Kulit Dermatoskopi Digital Medis. *RIGGS: Journal of Artificial Intelligence and Digital Business*, 4(4), 14959–14968. https://doi.org/10.31004/riggs.v4i4.6050
 
 Tschandl, P., Rosendahl, C., & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. *Scientific Data*, 5(1), 180161. https://doi.org/10.1038/sdata.2018.161

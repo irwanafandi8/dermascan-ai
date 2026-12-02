@@ -23,9 +23,9 @@
 
 Penyakit kulit merupakan salah satu gangguan kesehatan yang paling sering ditemui di masyarakat, mencakup spektrum yang luas mulai dari lesi jinak seperti *Melanocytic Nevus* (NEV) dan *Seborrheic Keratosis* (SEK), lesi prakanker seperti *Actinic Keratosis* (ACK), hingga kanker kulit ganas meliputi *Basal Cell Carcinoma* (BCC), *Squamous Cell Carcinoma* (SCC), dan *Melanoma* (MEL). Di antara jenis keganasan tersebut, deteksi dini sangat krusial karena keterlambatan identifikasi dapat meningkatkan risiko invasi jaringan lokal maupun metastasis. Akan tetapi, keterbatasan jumlah dokter spesialis kulit (Sp.KK/Sp.DVE), kendala biaya dan jarak menuju fasilitas kesehatan, serta kemiripan tampilan klinis antar-lesi sering kali membuat masyarakat menunda pemeriksaan medis awal.
 
-Perkembangan bidang Kecerdasan Buatan (*Artificial Intelligence*) dan *Machine Learning* membuka peluang besar dalam pengembangan sistem pendukung keputusan klinis (*clinical decision support*) untuk skrining awal penyakit kulit. Sebagian besar penelitian terdahulu berfokus pada pendekatan klasifikasi citra tunggal menggunakan *Convolutional Neural Network* (CNN) terhadap citra dermatoskopi seperti HAM10000 (Tschandl et al., 2018). Meskipun efektif pada kondisi laboratorium atau alat dermatoskopi khusus, model berbasis citra tunggal menghadapi tantangan serius ketika dihadapkan pada foto kamera *smartphone* pengguna umum yang sangat dipengaruhi oleh pencahayaan tidak merata, jarak fokus, keburaman, serta tumpang tindih karakteristik visual antar-penyakit kulit.
+Perkembangan bidang Kecerdasan Buatan (*Artificial Intelligence*) dan *Machine Learning* membuka peluang besar dalam pengembangan sistem pendukung keputusan klinis (*clinical decision support*) untuk skrining awal penyakit kulit. Sebagian besar penelitian terdahulu berfokus pada pendekatan klasifikasi citra tunggal menggunakan *Convolutional Neural Network* (CNN) yang telah menunjukkan kinerja setara dermatolog pada citra dermatoskopi seperti HAM10000 (Esteva et al., 2017; Tschandl et al., 2018; Anjani et al., 2026; Sari & Irawan, 2026; Rizqya et al., 2025). Studi pembanding juga memperlihatkan keunggulan CNN maupun arsitektur ringan MobileNet dibandingkan pendekatan klasik seperti SVM pada sistem klasifikasi kelainan kulit (Herimanto et al., 2024; Kushartanto et al., 2024). Meskipun efektif pada kondisi laboratorium atau alat dermatoskopi khusus, model berbasis citra tunggal menghadapi tantangan serius ketika dihadapkan pada foto kamera *smartphone* pengguna umum yang sangat dipengaruhi oleh pencahayaan tidak merata, jarak fokus, keburaman, serta tumpang tindih karakteristik visual antar-penyakit kulit.
 
-Dalam praktik medis nyata, dokter dermatologi tidak pernah mengevaluasi kelainan kulit hanya dari tampilan visual semata. Informasi anamnesis atau data gejala klinis tabular—seperti usia pasien, jenis kelamin, lokasi anatomis lesi pada tubuh, keluhan gatal (*itch*), nyeri (*hurt*), pertumbuhan ukuran (*grew*), perdarahan (*bleed*), perubahan bentuk/warna (*changed*), dan permukaan menonjol (*elevation*)—memiliki daya diskriminatif yang sangat penting dalam membedakan lesi jinak, prakanker, dan keganasan kulit (Pacheco et al., 2020). Oleh karena itu, pemodelan data klinis tabular menggunakan algoritma *Machine Learning* modern seperti *Light Gradient Boosting Machine* (LightGBM) menjadi komponen strategis yang dapat berdiri sendiri maupun saling melengkapi dengan analisis citra visual.
+Dalam praktik medis nyata, dokter dermatologi tidak pernah mengevaluasi kelainan kulit hanya dari tampilan visual semata. Informasi anamnesis atau data gejala klinis tabular—seperti usia pasien, jenis kelamin, lokasi anatomis lesi pada tubuh, keluhan gatal (*itch*), nyeri (*hurt*), pertumbuhan ukuran (*grew*), perdarahan (*bleed*), perubahan bentuk/warna (*changed*), dan permukaan menonjol (*elevation*)—terbukti meningkatkan ketepatan deteksi otomatis kanker kulit secara signifikan ketika digabungkan dengan citra klinis (Pacheco et al., 2020; Pacheco & Krohling, 2020). Oleh karena itu, pemodelan data klinis tabular menggunakan algoritma *Machine Learning* modern seperti *Light Gradient Boosting Machine* (LightGBM) menjadi komponen strategis yang dapat berdiri sendiri maupun saling melengkapi dengan analisis citra visual.
 
 Namun demikian, pemodelan data medis tabular pada dataset nyata seperti PAD-UFES-20 (Pacheco et al., 2020) menyimpan berbagai tantangan metodologis yang krusial. Tantangan tersebut mencakup tingginya proporsi data hilang (*missing values*) mencapai sekitar 35% pada sejumlah atribut klinis, ketidakseimbangan kelas (*class imbalance*) yang ekstrem—di mana kelas *Melanoma* hanya mencakup 2,26% dari total data—serta risiko **kebocoran data (*data leakage*)**. Kebocoran data dapat terjadi baik melalui fitur pasca-tindakan seperti kolom `biopsed` (yang tercatat bernilai `True` pada 100% kasus kanker kulit) maupun melalui pemisahan acak (*random split*) yang menempatkan beberapa lesi dari pasien yang sama (`patient_id`) ke dalam himpunan latih dan uji secara bersamaan.
 
@@ -69,7 +69,7 @@ Tujuan yang ingin dicapai pada penelitian ini adalah:
 
 ### 2.1 Kecerdasan Buatan dan Machine Learning pada Klasifikasi Data Tabular Medis
 
-Kecerdasan Buatan (*Artificial Intelligence* / AI) adalah cabang ilmu komputer yang berfokus pada perancangan sistem yang mampu meniru kemampuan kognitif manusia seperti belajar dari pengalaman, mengenali pola kompleks, dan mengambil keputusan berbasis data (Russell & Norvig, 2021) `[VERIFIKASI DOI & METADATA DI MENDELEY]`. Di dalam AI, *Machine Learning* (ML) berfokus pada pengembangan algoritma statistik yang mempelajari fungsi pemetaan $f: \mathbf{X} \rightarrow y$ dari sekumpulan data latih berlabel (*supervised learning*) tanpa perlu diprogram secara eksplisit untuk setiap aturan keputusan.
+Kecerdasan Buatan (*Artificial Intelligence* / AI) adalah cabang ilmu komputer yang berfokus pada perancangan sistem yang mampu meniru kemampuan kognitif manusia seperti belajar dari pengalaman, mengenali pola kompleks, dan mengambil keputusan berbasis data. Di dalam AI, *Machine Learning* (ML) berfokus pada pengembangan algoritma statistik yang mempelajari fungsi pemetaan $f: \mathbf{X} \rightarrow y$ dari sekumpulan data latih berlabel (*supervised learning*) tanpa perlu diprogram secara eksplisit untuk setiap aturan keputusan.
 
 Pada ranah informatika medis, data klinis umumnya tersimpan dalam format **tabular** (baris merepresentasikan pasien atau kunjungan, sedangkan kolom merepresentasikan atribut demografi, lokasi anatomis, serta gejala klinis). Karakteristik data tabular medis memiliki tantangan khas dibandingkan data citra atau teks, yaitu: (1) heterogenitas tipe fitur (gabungan numerik kontinu seperti usia dan kategorikal/biner seperti lokasi tubuh serta keberadaan gejala), (2) tingginya nilai hilang (*missing values*) akibat pencatatan klinis yang tidak seragam, (3) korelasi non-linear antar-gejala, serta (4) distribusi kelas yang tidak seimbang (*imbalanced classes*) karena kasus penyakit ganas umumnya jauh lebih jarang dibandingkan kondisi jinak. Dalam literatur pembelajaran mesin modern, keluarga algoritma berbasis pohon keputusan (*tree-based ensemble*), khususnya *Gradient Boosted Decision Trees* (GBDT), secara konsisten menunjukkan kinerja sangat kompetitif pada data tabular heterogen berukuran kecil hingga menengah dibandingkan jaringan saraf tiruan standar.
 
@@ -103,7 +103,7 @@ Untuk memastikan pemilihan LightGBM didasarkan pada bukti empiris yang objektif,
 
 ### 2.4 Konsep Data Leakage dan Stratified Group Split pada Data Klinis
 
-**Data Leakage** (kebocoran data) terjadi ketika informasi dari variabel target atau dari himpunan pengujian secara tidak sah bocor ke dalam proses pelatihan model, sehingga menghasilkan metrik evaluasi yang tampak tinggi secara artifisial namun gagal total ketika diterapkan di dunia nyata (Kaufman et al., 2012) `[VERIFIKASI DOI & METADATA DI MENDELEY]`. Pada dataset medis PAD-UFES-20, terdapat dua sumber *data leakage* kritis yang wajib dicegah:
+**Data Leakage** (kebocoran data) terjadi ketika informasi dari variabel target atau dari himpunan pengujian secara tidak sah bocor ke dalam proses pelatihan model, sehingga menghasilkan metrik evaluasi yang tampak tinggi secara artifisial namun gagal total ketika diterapkan di dunia nyata. Pada dataset medis PAD-UFES-20, terdapat dua sumber *data leakage* kritis yang wajib dicegah:
 1. **Target Leakage via Fitur Pasca-Tindakan (`biopsed`):** Kolom `biopsed` mencatat apakah lesi pasien telah menjalani pemeriksaan biopsi jaringan. Secara klinis, diagnosis definitif kanker kulit (`BCC`, `MEL`, `SCC`) hampir selalu ditegakkan melalui biopsi, sedangkan lesi jinak jarang dibiopsi. Jika kolom ini dibiarkan menjadi fitur, model hanya akan mempelajari pintasan artifisial (`biopsed == True -> kanker`), padahal pengguna aplikasi skrining awal belum menjalani biopsi.
 2. **Group/Patient Leakage pada Pemisahan Data:** Satu pasien (`patient_id`) dalam dataset PAD-UFES-20 dapat memiliki lebih dari satu rekaman lesi. Jika pemisahan *train/val/test* dilakukan secara acak biasa (*random split*), rekaman dari pasien yang sama (dengan usia, jenis kelamin, dan latar belakang serupa) dapat muncul bersamaan di *train* dan *test*. Solusi bakunya adalah **Stratified Group Split** berdasarkan `patient_id` sehingga irisan identitas pasien antar-split tepat bernilai **0**, sementara proporsi kelas pada *train*, *validation*, dan *test* tetap terjaga. Selain itu, seluruh transformasi prapemrosesan (imputasi median usia dan *one-hot encoding*) wajib di-`fit` **hanya pada split `train`**.
 
@@ -181,7 +181,15 @@ Berdasarkan audit EDA pada `cleaning_log.md` dan `data_validation_report.md`, di
 2. **Penghapusan Fitur Leakage dan Non-Aplikasi (17 Kolom):** Sebagaimana terlihat pada Tabel 3.1, tepat **100,00%** kasus kanker (`BCC`, `MEL`, `SCC`) memiliki `biopsed == True`. Oleh karena itu, `biopsed` beserta 16 kolom terlarang lainnya (`patient_id`, `lesion_id`, `img_id`, `diagnostic`, `diameter_1`, `diameter_2`, `smoke`, `drink`, `background_father`, `background_mother`, `pesticide`, `skin_cancer_history`, `cancer_history`, `has_piped_water`, `has_sewage_system`, `fitspatrick`) dihapus sepenuhnya.
 3. **Audit Usia (`age`):** Distribusi usia pasien memiliki nilai minimum `6,0` tahun, kuartil 1 (Q1) `52,0` tahun, median `62,0` tahun, kuartil 3 (Q3) `72,0` tahun (IQR = `20,0`), dan maksimum `94,0` tahun. Terdapat `0` baris di luar rentang biologis `[0, 120]` tahun, sementara `53` baris yang terdeteksi sebagai *outlier* statistik (aturan $1{,}5 \times \text{IQR}$, yakni pasien berusia muda) tetap dipertahankan karena valid secara klinis.
 4. **Normalisasi & Encoding 9 Fitur Klinis:** Nilai mentah gejala biner pada CSV (`'TRUE'`, `'FALSE'`, `'UNK'`) dinormalisasi seragam menjadi `'True'`, `'False'`, `'UNK'` agar identik dengan pemetaan REST API (`1 -> 'True'`, `0 -> 'False'`). Kolom `gender` dinormalisasi menjadi `'MALE'`, `'FEMALE'`, `'UNK'` (API: `'L' -> 'MALE'`, `'P' -> 'FEMALE'`), sedangkan `region` mencakup 14 lokasi tubuh standar (`ABDOMEN`, `ARM`, `BACK`, `CHEST`, `EAR`, `FACE`, `FOOT`, `FOREARM`, `HAND`, `LIP`, `NECK`, `NOSE`, `SCALP`, `THIGH`). Setelah transformasi `ColumnTransformer` pada split `train`, 9 fitur klinis menghasilkan tepat **35 fitur terenkode** (`feature_schema.json`).
-5. **Visualisasi EDA 300 DPI:** Seluruh temuan EDA didokumentasikan dalam 4 grafik beresolusi 300 DPI pada `ai_pipeline/outputs/figures/`: `eda_class_distribution.png`, `eda_missing_values.png`, `eda_age_distribution.png`, dan `eda_symptom_rates.png`.
+5. **Visualisasi EDA 300 DPI:** Seluruh temuan EDA didokumentasikan dalam 4 grafik beresolusi 300 DPI pada Gambar 3.1 hingga Gambar 3.4 di bawah ini.
+
+![Gambar 3.1 Distribusi 6 Kelas Penyakit Kulit pada Dataset PAD-UFES-20](../../ai_pipeline/outputs/figures/eda_class_distribution.png)
+
+![Gambar 3.2 Proporsi Missing Values per Kolom pada Dataset PAD-UFES-20](../../ai_pipeline/outputs/figures/eda_missing_values.png)
+
+![Gambar 3.3 Distribusi Usia Pasien pada Dataset PAD-UFES-20](../../ai_pipeline/outputs/figures/eda_age_distribution.png)
+
+![Gambar 3.4 Persentase Kemunculan Gejala Klinis per Kelas Penyakit](../../ai_pipeline/outputs/figures/eda_symptom_rates.png)
 
 ---
 
@@ -252,10 +260,13 @@ Penggabungan modalitas citra dan gejala klinis terbukti saling melengkapi secara
 - **Seluruh 6 kelas mengalami peningkatan F1-Score** dibandingkan LightGBM tunggal, dengan lonjakan terbesar pada dua kelas kanker yang paling sulit: `MEL` (`+0,2353`, Recall naik dari `42,86%` menjadi `71,43%`) dan `SCC` (`+0,0607`, Precision naik dari `37,74%` menjadi `54,84%`).
 - Secara keseluruhan, **Multimodal Late Fusion** mencapai **Test Accuracy `76,54%`**, **Test Macro F1 `0,6880`** (`+0,0646` di atas LightGBM dan `+0,1347` di atas CNN Two-Stage), serta **Mean Cancer Recall `0,6963`** (`+0,1014` di atas LightGBM dan `+0,0924` di atas CNN Two-Stage).
 
-**Daftar Acuan Visualisasi Grafik Aktual (`ai_pipeline/outputs/figures/`):**
-- Grafik EDA: `eda_class_distribution.png`, `eda_missing_values.png`, `eda_age_distribution.png`, `eda_symptom_rates.png`.
-- Grafik *Confusion Matrix* 300 DPI: `cm_lgbm_pad_ufes.png` (LightGBM), `cm_cnn_pad_ufes.png` (CNN Two-Stage), dan `cm_fusion_pad_ufes.png` (Multimodal Late Fusion).
-- *(Catatan G-09: Grafik Feature Importance LightGBM belum diekspor sebagai berkas PNG tersendiri pada direktori `ai_pipeline/outputs/figures/`; apabila diperlukan pada lampiran Word, dapat dibangkitkan tambahan dari `lgbm_model.joblib`.)*
+**Visualisasi Confusion Matrix Aktual (`ai_pipeline/outputs/figures/`):**
+
+![Gambar 4.1 Confusion Matrix Model Tabular LightGBM pada Held-Out Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_lgbm_pad_ufes.png)
+
+![Gambar 4.2 Confusion Matrix Multimodal Late Fusion pada Held-Out Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png)
+
+*(Catatan G-09: Grafik Feature Importance LightGBM belum diekspor sebagai berkas PNG tersendiri pada direktori `ai_pipeline/outputs/figures/`.)*
 
 ### 4.3 Pembahasan Keterbatasan Ilmiah dan Integrasi REST API FastAPI
 
@@ -300,9 +311,11 @@ Berdasarkan seluruh tahapan eksperimen dan evaluasi aktual pada penelitian ini, 
 
 Breiman, L. (2001). Random forests. *Machine Learning*, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324
 
-Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data (TKDD)*, 6(4), 1–21. `[VERIFIKASI DOI & METADATA DI MENDELEY]`
+Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S. M., Blau, H. M., & Thrun, S. (2017). Dermatologist-level classification of skin cancer with deep neural networks. *Nature*, 542(7639), 115–118. https://doi.org/10.1038/nature21056
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 3146–3154.
+
+Pacheco, A. G. C., & Krohling, R. A. (2020). The impact of patient clinical information on automated skin cancer detection. *Computers in Biology and Medicine*, 116, 103545. https://doi.org/10.1016/j.compbiomed.2019.103545
 
 Pacheco, A. G. C., Lima, G. R., Salomão, A. S., Krohling, B., Biral, I. P., de Angelo, G. G., Alves Jr, F. C. R., Esgario, J. G. M., Simora, A. C., Castro, P. B. C., Rodrigues, F. B., Frasson, P. H. L., Krohling, R. A., Knidel, H., Santos, M. C. S., do Espírito Santo, R. B., Macedo, T. L. S. G., Canuto, T. R. P., & de Barros, L. F. S. (2020). PAD-UFES-20: A skin lesion dataset composed of patient data and clinical images collected from smartphones. *Data in Brief*, 32, 106221. https://doi.org/10.1016/j.dib.2020.106221
 
@@ -310,12 +323,14 @@ Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). MobileNet
 
 Tschandl, P., Rosendahl, C., & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. *Scientific Data*, 5(1), 180161. https://doi.org/10.1038/sdata.2018.161
 
-### Referensi Jurnal Nasional (Kandidat untuk Mendeley)
+### Jurnal Nasional
 
-*(Catatan Kepatuhan G-09: 5 slot referensi jurnal nasional di bawah ini dicantumkan sebagai panduan topik pencarian SINTA/Garuda agar tidak mengarang penulis atau DOI fiktif. Harap impor artikel aktual dari Google Scholar / Garuda / SINTA ke Mendeley sebelum finalisasi `.docx`.)*
+Anjani, I. A. D. P., Bimantoro, F., & Akhyar, H. (2026). Klasifikasi Citra Kelainan Kulit Menggunakan ResNet50 dan MobileNetV2 pada Dataset HAM10000. *Jurnal Teknologi Informasi, Komputer, dan Aplikasinya (JTIKA)*, 8(2), 167–180. https://doi.org/10.29303/jtika.v8i2.612
 
-1. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang klasifikasi penyakit kulit menggunakan *Machine Learning* / *Convolutional Neural Network* (mis. Jurnal RESTI / Jurnal Teknologi Informasi dan Ilmu Komputer - JTIIK).
-2. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang perbandingan algoritma *Gradient Boosting* / *LightGBM*, *Random Forest*, dan *SVM* pada klasifikasi data kesehatan tabular tidak seimbang.
-3. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang penerapan *Transfer Learning* MobileNetV2 pada klasifikasi citra lesi kulit (HAM10000 / PAD-UFES-20).
-4. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang pendekatan *Multimodal Fusion* (citra dan metadata klinis) untuk deteksi dini kanker kulit atau penyakit medis.
-5. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang pengembangan aplikasi *mobile* skrining kesehatan berbasis Flutter dan REST API kecerdasan buatan.
+Herimanto, Dharma, A. S., Amalia, J., Largo, D., & Sihite, C. A. P. (2024). Performance Analysis of MobileNetV3-based Convolutional Neural Network for Facial Skin Disorder Classification. *Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)*, 8(6), 701–709. https://doi.org/10.29207/resti.v8i6.5982
+
+Kushartanto, A. I., Fauziah, F., & Aldisa, R. T. (2024). Comparison of CNN and SVM Methods on Web-based Skin Disease Classification Process. *Sinkron: Jurnal dan Penelitian Teknik Informatika*, 8(2), 778–788. https://doi.org/10.33395/sinkron.v8i2.13349
+
+Rizqya, A. I., Anggadimas, N. M., & Misdram, M. (2025). Deteksi Penyakit Kulit dengan Metode Convolutional Neural Network Menggunakan Arsitektur VGG19. *Jurnal Teknologi Terpadu*, 11(2), 87–93. https://doi.org/10.54914/jtt.v11i2.1900
+
+Sari, D. P., & Irawan, B. (2026). Implementasi CNN MobileNetV2 untuk Klasifikasi Kanker Kulit Dermatoskopi Digital Medis. *RIGGS: Journal of Artificial Intelligence and Digital Business*, 4(4), 14959–14968. https://doi.org/10.31004/riggs.v4i4.6050

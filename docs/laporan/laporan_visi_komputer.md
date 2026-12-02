@@ -25,13 +25,13 @@
 
 Kulit merupakan organ terluar tubuh manusia yang paling rentan terpapar radiasi ultraviolet, polusi, serta faktor patologis yang memicu berbagai kelainan mulai dari lesi jinak hingga keganasan kulit (*skin cancer*). Kanker kulit seperti *Basal Cell Carcinoma* (BCC), *Squamous Cell Carcinoma* (SCC), dan *Melanoma* (MEL) membutuhkan deteksi dini agar tindakan medis dapat dilakukan sebelum sel ganas menyebar lebih luas. Namun, keterbatasan akses terhadap dokter spesialis kulit (Sp.KK/Sp.DVE) dan kemiripan morfologi antar-lesi sering membuat masyarakat kesulitan mengenali tanda peringatan awal secara mandiri.
 
-Pemanfaatan bidang **Visi Komputer (*Computer Vision*)** dan *Deep Learning*, khususnya *Convolutional Neural Network* (CNN), telah membawa kemajuan signifikan dalam analisis citra dermatologi otomatis. Pada lingkungan klinis, citra lesi kulit biasanya diambil menggunakan alat dermatoskopi beresolusi tinggi dengan pencahayaan terpolarisasi dan pembesaran optik seragam, sebagaimana tersedia pada dataset HAM10000 (Tschandl et al., 2018). Akan tetapi, masyarakat umum di luar fasilitas medis hanya memiliki kamera *smartphone* biasa untuk memotret kelainan kulit mereka.
+Pemanfaatan bidang **Visi Komputer (*Computer Vision*)** dan *Deep Learning*, khususnya *Convolutional Neural Network* (CNN), telah membawa kemajuan signifikan dalam analisis citra dermatologi otomatis, bahkan mencapai kinerja klasifikasi kanker kulit yang kompetitif dengan dokter spesialis kulit (Esteva et al., 2017). Sejumlah penelitian terbaru juga membuktikan efektivitas berbagai arsitektur CNN seperti VGG19, ResNet50, MobileNetV2, dan MobileNetV3 dalam mengklasifikasikan citra kelainan kulit baik pada dataset dermatoskopi maupun citra wajah, serta keunggulannya dibandingkan metode konvensional seperti SVM (Anjani et al., 2026; Herimanto et al., 2024; Kushartanto et al., 2024; Rizqya et al., 2025; Sari & Irawan, 2026). Pada lingkungan klinis, citra lesi kulit biasanya diambil menggunakan alat dermatoskopi beresolusi tinggi dengan pencahayaan terpolarisasi dan pembesaran optik seragam, sebagaimana tersedia pada dataset HAM10000 (Tschandl et al., 2018). Akan tetapi, masyarakat umum di luar fasilitas medis hanya memiliki kamera *smartphone* biasa untuk memotret kelainan kulit mereka.
 
 Penggunaan kamera *smartphone* memunculkan tantangan visi komputer yang jauh lebih kompleks dibandingkan citra dermatoskopi. Citra yang diambil melalui kamera ponsel sangat dipengaruhi oleh pencahayaan ruangan yang tidak merata, bayangan, sudut pengambilan gambar, jarak fokus yang bervariasi, refleksi kulit, rambut, serta *noise* latar belakang. Selain itu, banyak penyakit kulit memiliki kemiripan visual tinggi (*inter-class similarity*)—misalnya bercak kemerahan bersisik pada *Actinic Keratosis* (ACK) yang menyerupai karsinoma sel skuamosa (SCC), atau lesi berpigmen gelap pada *Seborrheic Keratosis* (SEK) yang kerap menyerupai *Melanoma* (MEL).
 
 Tantangan tersebut diperparah oleh fenomena ***domain gap*** antara citra dermatoskopi (HAM10000, 10.015 citra) dan citra klinis kamera *smartphone* (PAD-UFES-20, 2.298 citra; Pacheco et al., 2020). Melatih CNN secara langsung (*direct transfer learning* dari bobot umum ImageNet) pada dataset *smartphone* berukuran kecil seperti PAD-UFES-20 rentan mengalami *overfitting* dan menghasilkan sensitivitas rendah pada kelas kanker minoritas. Pendekatan **Two-Stage Transfer Learning**—yakni melakukan *pre-training* arsitektur ringan **MobileNetV2** (Sandler et al., 2018) terlebih dahulu pada HAM10000 agar model mempelajari representasi tekstur dan warna dermatologi sebelum dilakukan *fine-tuning* pada PAD-UFES-20—menawarkan solusi untuk menjembatani keterbatasan data *smartphone* tersebut.
 
-Lebih jauh lagi, karena analisis visual tunggal tetap memiliki keterbatasan terhadap *noise* kamera *smartphone*, penggabungan probabilitas keluaran CNN MobileNetV2 dengan model klasifikasi data gejala klinis tabular (*LightGBM*; Ke et al., 2017) melalui **Multimodal Late Fusion** diharapkan mampu mengoreksi ambiguitas visual dan meningkatkan ketepatan skrining awal. Seluruh model visi komputer dan multimodal tersebut diintegrasikan pada aplikasi *mobile* Android **DermaScan AI** melalui REST API FastAPI *stateless* sebagai alat bantu skrining awal (triase), bukan alat diagnosis medis resmi pengganti dokter.
+Lebih jauh lagi, karena analisis visual tunggal tetap memiliki keterbatasan terhadap *noise* kamera *smartphone*, penggabungan probabilitas keluaran CNN MobileNetV2 dengan model klasifikasi data gejala klinis tabular (*LightGBM*; Ke et al., 2017) melalui **Multimodal Late Fusion** terbukti mampu mengoreksi ambiguitas visual dan meningkatkan ketepatan deteksi kanker kulit (Pacheco & Krohling, 2020). Seluruh model visi komputer dan multimodal tersebut diintegrasikan pada aplikasi *mobile* Android **DermaScan AI** melalui REST API FastAPI *stateless* sebagai alat bantu skrining awal (triase), bukan alat diagnosis medis resmi pengganti dokter.
 
 ### 1.2 Rumusan Masalah
 
@@ -170,7 +170,11 @@ Pelatihan Stage 1 pada HAM10000 (`cpu_fast`, durasi `10,31 menit`) menghasilkan 
 | `nv` | 1.363 | 0.9101 | 0.8467 | 0.8772 |
 | `vasc` | 34 | 0.4412 | 0.8824 | 0.5882 |
 
-*Backbone* Stage 1 (`mobilenetv2_ham10000_backbone.keras`) menunjukkan kemampuan ekstraksi fitur lesi kulit yang solid, terutama pada `nv` (F1 `0,8772`), `vasc` (Recall `88,24%`), `bcc` (Recall `70,00%`), dan `mel` (Recall `53,60%`). Kurva pelatihan dan *Confusion Matrix* 300 DPI tersimpan pada `ai_pipeline/outputs/figures/cnn_stage1_curves.png` dan `ai_pipeline/outputs/figures/cm_cnn_ham10000.png`.
+*Backbone* Stage 1 (`mobilenetv2_ham10000_backbone.keras`) menunjukkan kemampuan ekstraksi fitur lesi kulit yang solid, terutama pada `nv` (F1 `0,8772`), `vasc` (Recall `88,24%`), `bcc` (Recall `70,00%`), dan `mel` (Recall `53,60%`). Kurva pelatihan dan *Confusion Matrix* Stage 1 ditampilkan pada Gambar 4.1 dan Gambar 4.2.
+
+![Gambar 4.1 Kurva Pelatihan Stage 1 MobileNetV2 pada HAM10000](../../ai_pipeline/outputs/figures/cnn_stage1_curves.png)
+
+![Gambar 4.2 Confusion Matrix Stage 1 MobileNetV2 pada HAM10000 Validation Split (n = 2.014)](../../ai_pipeline/outputs/figures/cm_cnn_ham10000.png)
 
 ### 4.2 Perbandingan Model A (CNN Direct) vs Model B (CNN Two-Stage) vs Multimodal Fusion
 
@@ -220,15 +224,27 @@ Tabel 4.3 dan Tabel 4.4 menyajikan perbandingan metrik per kelas antara **CNN Tw
 - **`MEL` (`n = 7`):** Mencapai *Recall* `71,43%` (5 dari 7 kasus terdeteksi) dan *Precision* meningkat dari `45,45%` (CNN tunggal) menjadi `50,00%` (Fusion).
 - **`SCC` (`n = 35`):** Merupakan kelas tersulit bagi CNN murni (*Recall* `25,71%`, F1 `0,3051`) karena kemiripan visual tinggi dengan `ACK` dan `BCC`; penggabungan gejala klinis meningkatkan F1 `SCC` sebesar `+0,2101` menjadi `0,5152`, namun masih menyisakan ruang perbaikan di masa mendatang.
 
-**Daftar Berkas Grafik Aktual untuk Disisipkan pada Laporan Word (`ai_pipeline/outputs/figures/`):**
-- Kurva Pelatihan: `cnn_stage1_curves.png` (Stage 1 HAM10000), `cnn_direct_curves.png` (Model A Direct), `cnn_stage2_curves.png` (Model B Two-Stage).
-- *Confusion Matrix* 300 DPI: `cm_cnn_ham10000.png`, `cm_cnn_direct_pad_ufes.png`, `cm_cnn_pad_ufes.png`, `cm_lgbm_pad_ufes.png`, dan `cm_fusion_pad_ufes.png`.
+**Visualisasi Kurva Pelatihan dan Confusion Matrix Stage 2 serta Multimodal Fusion:**
+
+![Gambar 4.3 Kurva Pelatihan Model A — CNN Direct (ImageNet ke PAD-UFES-20)](../../ai_pipeline/outputs/figures/cnn_direct_curves.png)
+
+![Gambar 4.4 Confusion Matrix Model A — CNN Direct pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_cnn_direct_pad_ufes.png)
+
+![Gambar 4.5 Kurva Pelatihan Model B — CNN Two-Stage (HAM10000 ke PAD-UFES-20)](../../ai_pipeline/outputs/figures/cnn_stage2_curves.png)
+
+![Gambar 4.6 Confusion Matrix Model B — CNN Two-Stage pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_cnn_pad_ufes.png)
+
+![Gambar 4.7 Confusion Matrix Multimodal Late Fusion pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png)
 
 ### 4.4 Verifikasi Inferensi Aktual pada Perangkat Smartphone Fisik
 
-Model `mobilenetv2.keras` (21,8 MB) beserta artefak LightGBM dan *fusion* telah diuji langsung pada perangkat Android fisik melalui APK *release* DermaScan AI yang terhubung ke server FastAPI mode *real* (`http://10.28.91.44:8000`, tercatat pada `docs/blackbox_test_sheet.md` dan `docs/screenshots/testing manual/`):
-1. **Uji Foto Galeri — Lesi Berisiko Tinggi (`13_Hasil Skrining Awal untuk gambar dari galeri.jpeg`):** Pada foto lesi kulit di punggung dengan 6/6 gejala klinis bernilai `Ya`, CNN memberikan keyakinan `58,17%` dan LightGBM `37,26%` terhadap **`BCC`**, menghasilkan Skor Gabungan **`47,72%`** (*Risiko Tinggi*) dalam **`1081 ms`**.
-2. **Uji Foto Kamera Smartphone Langsung — Koreksi Noise Visual (`16_Hasil Skrining Awal untuk gambar dari kamera.jpeg` & `21_Hasil Analisis...coba lagi.jpeg`):** Ketika pengguna memotret langsung kulit tangan menggunakan kamera HP (dengan *noise* pencahayaan ruangan dan tanpa lesi ganas, hanya keluhan `Gatal: Ya`), probabilitas visual CNN terhadap `NEV` relatif rendah dan terbagi antar-kelas (`25,73%` pada uji #2 dan `20,87%` pada uji #3) akibat *noise* latar belakang kamera *smartphone*. Namun, kontribusi LightGBM (`63,36%`) secara efektif mengoreksi ketidakpastian visual tersebut sehingga *Multimodal Late Fusion* tetap stabil memprediksi **`NEV` (*Risiko Rendah*)** dengan skor **`44,55%`** (`714 ms`) dan **`42,12%`** (`87 ms`).
+Model `mobilenetv2.keras` (21,8 MB) beserta artefak LightGBM dan *fusion* telah diuji langsung pada perangkat Android fisik **Samsung Galaxy A25 5G (Android 16)** melalui APK *release* DermaScan AI yang terhubung ke server FastAPI mode *real* (`http://10.28.91.44:8000`, tercatat pada `docs/blackbox_test_sheet.md` dan `docs/screenshots/testing manual/`):
+1. **Uji Foto Galeri — Lesi Berisiko Tinggi (Gambar 4.8):** Pada foto lesi kulit di punggung dengan 6/6 gejala klinis bernilai `Ya`, CNN memberikan keyakinan `58,17%` dan LightGBM `37,26%` terhadap **`BCC`**, menghasilkan Skor Gabungan **`47,72%`** (*Risiko Tinggi*) dalam **`1081 ms`**.
+2. **Uji Foto Kamera Smartphone Langsung — Koreksi Noise Visual (Gambar 4.9):** Ketika pengguna memotret langsung kulit tangan menggunakan kamera HP (dengan *noise* pencahayaan ruangan dan tanpa lesi ganas, hanya keluhan `Gatal: Ya`), probabilitas visual CNN terhadap `NEV` relatif rendah dan terbagi antar-kelas (`25,73%` pada uji #2 dan `20,87%` pada uji #3) akibat *noise* latar belakang kamera *smartphone*. Namun, kontribusi LightGBM (`63,36%`) secara efektif mengoreksi ketidakpastian visual tersebut sehingga *Multimodal Late Fusion* tetap stabil memprediksi **`NEV` (*Risiko Rendah*)** dengan skor **`44,55%`** (`714 ms`) dan **`42,12%`** (`87 ms`).
+
+![Gambar 4.8 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Foto Galeri (BCC 47,72%, 1081 ms)](../screenshots/testing manual/13_Hasil Skrining Awal untuk gambar dari galeri.jpeg)
+
+![Gambar 4.9 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Kamera Smartphone dengan Koreksi Multimodal (NEV 44,55%, 714 ms)](../screenshots/testing manual/16_Hasil Skrining Awal untuk gambar dari kamera.jpeg)
 
 ### 4.5 Analisis Ilmiah Keterbatasan Sistem Visi Komputer
 
@@ -263,9 +279,11 @@ Secara objektif dan ilmiah, terdapat empat keterbatasan utama yang perlu diperha
 
 ### Jurnal & Publikasi Internasional
 
-He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 770–778. https://doi.org/10.1109/CVPR.2016.90 `[VERIFIKASI DOI & METADATA DI MENDELEY]`
+Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S. M., Blau, H. M., & Thrun, S. (2017). Dermatologist-level classification of skin cancer with deep neural networks. *Nature*, 542(7639), 115–118. https://doi.org/10.1038/nature21056
 
 Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 3146–3154.
+
+Pacheco, A. G. C., & Krohling, R. A. (2020). The impact of patient clinical information on automated skin cancer detection. *Computers in Biology and Medicine*, 116, 103545. https://doi.org/10.1016/j.compbiomed.2019.103545
 
 Pacheco, A. G. C., Lima, G. R., Salomão, A. S., Krohling, B., Biral, I. P., de Angelo, G. G., Alves Jr, F. C. R., Esgario, J. G. M., Simora, A. C., Castro, P. B. C., Rodrigues, F. B., Frasson, P. H. L., Krohling, R. A., Knidel, H., Santos, M. C. S., do Espírito Santo, R. B., Macedo, T. L. S. G., Canuto, T. R. P., & de Barros, L. F. S. (2020). PAD-UFES-20: A skin lesion dataset composed of patient data and clinical images collected from smartphones. *Data in Brief*, 32, 106221. https://doi.org/10.1016/j.dib.2020.106221
 
@@ -273,12 +291,14 @@ Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). MobileNet
 
 Tschandl, P., Rosendahl, C., & Kittler, H. (2018). The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. *Scientific Data*, 5(1), 180161. https://doi.org/10.1038/sdata.2018.161
 
-### Referensi Jurnal Nasional (Kandidat untuk Mendeley)
+### Jurnal Nasional
 
-*(Catatan Kepatuhan G-09: 5 slot referensi jurnal nasional di bawah ini disediakan sebagai panduan pencarian artikel SINTA/Garuda agar tidak mengarang penulis atau DOI fiktif. Harap impor 5 jurnal nasional aktual dari Google Scholar / Garuda / SINTA ke Mendeley sebelum finalisasi `.docx`.)*
+Anjani, I. A. D. P., Bimantoro, F., & Akhyar, H. (2026). Klasifikasi Citra Kelainan Kulit Menggunakan ResNet50 dan MobileNetV2 pada Dataset HAM10000. *Jurnal Teknologi Informasi, Komputer, dan Aplikasinya (JTIKA)*, 8(2), 167–180. https://doi.org/10.29303/jtika.v8i2.612
 
-1. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang klasifikasi citra kanker kulit menggunakan *Convolutional Neural Network* (CNN) MobileNetV2 pada dataset HAM10000.
-2. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang penerapan *Transfer Learning* dan augmentasi citra untuk deteksi dini lesi kulit (melanoma/karsinoma).
-3. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang perbandingan metode ekstraksi fitur manual (HOG/GLCM) versus *Deep Learning* (CNN) dalam klasifikasi citra medis dermatologi.
-4. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang klasifikasi citra penyakit kulit menggunakan kamera *smartphone* atau dataset PAD-UFES-20.
-5. `[VERIFIKASI DOI & METADATA DI MENDELEY]` — Jurnal Nasional SINTA 2/3 tentang integrasi model visi komputer (CNN) dengan pendekatan multimodal atau aplikasi mobile Android untuk skrining kesehatan kulit.
+Herimanto, Dharma, A. S., Amalia, J., Largo, D., & Sihite, C. A. P. (2024). Performance Analysis of MobileNetV3-based Convolutional Neural Network for Facial Skin Disorder Classification. *Jurnal RESTI (Rekayasa Sistem dan Teknologi Informasi)*, 8(6), 701–709. https://doi.org/10.29207/resti.v8i6.5982
+
+Kushartanto, A. I., Fauziah, F., & Aldisa, R. T. (2024). Comparison of CNN and SVM Methods on Web-based Skin Disease Classification Process. *Sinkron: Jurnal dan Penelitian Teknik Informatika*, 8(2), 778–788. https://doi.org/10.33395/sinkron.v8i2.13349
+
+Rizqya, A. I., Anggadimas, N. M., & Misdram, M. (2025). Deteksi Penyakit Kulit dengan Metode Convolutional Neural Network Menggunakan Arsitektur VGG19. *Jurnal Teknologi Terpadu*, 11(2), 87–93. https://doi.org/10.54914/jtt.v11i2.1900
+
+Sari, D. P., & Irawan, B. (2026). Implementasi CNN MobileNetV2 untuk Klasifikasi Kanker Kulit Dermatoskopi Digital Medis. *RIGGS: Journal of Artificial Intelligence and Digital Business*, 4(4), 14959–14968. https://doi.org/10.31004/riggs.v4i4.6050
