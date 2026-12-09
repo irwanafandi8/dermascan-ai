@@ -19,6 +19,7 @@
 ---
 
 ## BAB I
+
 ## PENDAHULUAN
 
 ### 1.1 Latar Belakang
@@ -67,6 +68,7 @@ Tujuan dari penelitian ini adalah:
 ---
 
 ## BAB II
+
 ## TEORI DASAR
 
 ### 2.1 Pengolahan Citra Digital dan Visi Komputer pada Dermatologi
@@ -115,6 +117,7 @@ Evaluasi sistem visi komputer medis tidak cukup hanya melihat *Overall Accuracy*
 ---
 
 ## BAB III
+
 ## METODE PENELITIAN
 
 ### 3.1 Alur Pipeline Two-Stage Transfer Learning dan Multimodal Fusion
@@ -122,17 +125,28 @@ Evaluasi sistem visi komputer medis tidak cukup hanya melihat *Overall Accuracy*
 Diagram alur berikut menggambarkan keseluruhan *pipeline* visi komputer mulai dari validasi dua dataset, pembuatan *cache* citra $224 \times 224$, pelatihan Stage 1 dan Stage 2 (beserta eksperimen pembanding CNN Direct), kalibrasi *Multimodal Late Fusion*, hingga ekspor ke *backend* FastAPI.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F8FAFC', 'primaryBorderColor': '#1E293B', 'primaryTextColor': '#0F172A', 'lineColor': '#334155', 'fontFamily': 'Times New Roman'}}}%%
 flowchart TD
-    A["1. Dataset Sumber & Target\nHAM10000 (10.015 citra, 7 kelas)\nPAD-UFES-20 (2.298 citra, 6 kelas)"] --> B["2. Anti-Leakage Group Split\nHAM10000: split lesion_id (overlap=0)\nPAD-UFES-20: split patient_id (overlap=0)"]
-    B --> C["3. Prapemrosesan & Cache 224x224\nPIL RGB -> Bilinear 224x224\n-> mobilenet_v2.preprocess_input [-1,1]"]
-    C --> D["4. CNN Stage 1 (HAM10000, cpu_fast)\nMobileNetV2 (ImageNet) + Augmentasi\nPhase A (3 ep, 1e-3) -> Phase B (4 ep, 1e-4)"]
-    D --> E["Backbone Dermatologi\nmobilenetv2_ham10000_backbone.keras"]
-    E --> F["5a. Model B: CNN Two-Stage (PAD-UFES-20)\nHead 6 kelas + Dropout 0.35 + Class Weight\nPhase A (6 ep, 1e-3) -> Phase B (10 ep, 1e-4)"]
-    C --> G["5b. Model A Baseline: CNN Direct\nImageNet -> PAD-UFES-20 (tanpa Stage 1)"]
-    F --> H["6. Kalibrasi Late Fusion di Val (n=308)\nCNN Stage 2 + LightGBM (9 gejala)\nBobot Optimal: w_cnn=0.50, w_lgbm=0.50"]
-    H --> I["7. Evaluasi Final Held-Out Test (n=358)\nCM 300 DPI, Per-Class Metrics, Parity Check"]
-    I --> J["8. Ekspor mobilenetv2.keras (21,8 MB)\n-> FastAPI Stateless -> Aplikasi DermaScan AI"]
+    S(["Mulai"]) --> PREP{{"Setup Konfigurasi & Profil cpu_fast<br/>SEED=42, Input 224x224, Batch=32"}}
+    PREP --> DB_DS[("Dataset HAM10000 (10.015 citra, 7 kelas)<br/>& PAD-UFES-20 (2.298 citra, 6 kelas)")]
+    DB_DS --> SPLIT[["Anti-Leakage StratifiedGroupKFold<br/>HAM: lesion_id | PAD: patient_id (overlap=0)"]]
+    SPLIT --> PRE["Prapemrosesan & Cache 224x224<br/>PIL RGB -> Bilinear -> preprocess_input [-1,1]"]
+    PRE --> S1[["Stage 1: Pre-Training MobileNetV2 (HAM10000)<br/>Augmentasi Train + Class Weight<br/>Phase A (3 ep) -> Phase B Unfreeze 30 Layer (4 ep)"]]
+    S1 --> BB[("Simpan Backbone Dermatologi<br/>mobilenetv2_ham10000_backbone.keras")]
+    BB --> M_B[["Model B: CNN Two-Stage (PAD-UFES-20)<br/>Head 6 Kelas + Dropout 0.35 (Phase A 6 ep -> Phase B 10 ep)"]]
+    PRE --> M_A[["Model A Baseline: CNN Direct<br/>ImageNet -> PAD-UFES-20 (tanpa Stage 1)"]]
+    M_B --> FUS["Kalibrasi Multimodal Late Fusion di Val (n=308)<br/>CNN Stage 2 + LightGBM (w_cnn=0.50, w_lgbm=0.50)"]
+    M_A --> EVAL
+    FUS --> EVAL["Evaluasi Final Held-Out Test (n=358)<br/>CM 300 DPI, Per-Class Metrics & Parity Check"]
+    EVAL --> DEC{"Paritas & performa<br/>memenuhi target?"}
+    DEC -->|Tidak| M_B
+    DEC -->|Ya| EXP[("Ekspor mobilenetv2.keras (21,8 MB)")]
+    EXP --> API[["Integrasi FastAPI Stateless -> DermaScan AI"]]
+    API --> OUT[/"Keluaran: Top-3 Prediksi Visual & Fusion"/]
+    OUT --> E(["Selesai"])
 ```
+
+*Gambar 3.1 Flowchart Pipeline Two-Stage Transfer Learning MobileNetV2 dan Multimodal Late Fusion (Simbol ISO/ANSI)*
 
 ### 3.2 Penjelasan Dataset Citra dan Pemisahan Anti-Leakage
 
@@ -152,6 +166,7 @@ Pada tahap pelatihan, augmentasi citra (*horizontal/vertical flip*, rotasi $\pm 
 ---
 
 ## BAB IV
+
 ## HASIL DAN PEMBAHASAN
 
 ### 4.1 Hasil Evaluasi Stage 1: Pre-Training MobileNetV2 pada HAM10000
@@ -174,7 +189,11 @@ Pelatihan Stage 1 pada HAM10000 (`cpu_fast`, durasi `10,31 menit`) menghasilkan 
 
 ![Gambar 4.1 Kurva Pelatihan Stage 1 MobileNetV2 pada HAM10000](../../ai_pipeline/outputs/figures/cnn_stage1_curves.png)
 
+*Gambar 4.1 Kurva Pelatihan Stage 1 MobileNetV2 pada HAM10000*
+
 ![Gambar 4.2 Confusion Matrix Stage 1 MobileNetV2 pada HAM10000 Validation Split (n = 2.014)](../../ai_pipeline/outputs/figures/cm_cnn_ham10000.png)
+
+*Gambar 4.2 Confusion Matrix Stage 1 MobileNetV2 pada HAM10000 Validation Split (n = 2.014)*
 
 ### 4.2 Perbandingan Model A (CNN Direct) vs Model B (CNN Two-Stage) vs Multimodal Fusion
 
@@ -228,13 +247,23 @@ Tabel 4.3 dan Tabel 4.4 menyajikan perbandingan metrik per kelas antara **CNN Tw
 
 ![Gambar 4.3 Kurva Pelatihan Model A — CNN Direct (ImageNet ke PAD-UFES-20)](../../ai_pipeline/outputs/figures/cnn_direct_curves.png)
 
+*Gambar 4.3 Kurva Pelatihan Model A — CNN Direct (ImageNet ke PAD-UFES-20)*
+
 ![Gambar 4.4 Confusion Matrix Model A — CNN Direct pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_cnn_direct_pad_ufes.png)
+
+*Gambar 4.4 Confusion Matrix Model A — CNN Direct pada Test Split PAD-UFES-20 (n = 358)*
 
 ![Gambar 4.5 Kurva Pelatihan Model B — CNN Two-Stage (HAM10000 ke PAD-UFES-20)](../../ai_pipeline/outputs/figures/cnn_stage2_curves.png)
 
+*Gambar 4.5 Kurva Pelatihan Model B — CNN Two-Stage (HAM10000 ke PAD-UFES-20)*
+
 ![Gambar 4.6 Confusion Matrix Model B — CNN Two-Stage pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_cnn_pad_ufes.png)
 
+*Gambar 4.6 Confusion Matrix Model B — CNN Two-Stage pada Test Split PAD-UFES-20 (n = 358)*
+
 ![Gambar 4.7 Confusion Matrix Multimodal Late Fusion pada Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png)
+
+*Gambar 4.7 Confusion Matrix Multimodal Late Fusion pada Test Split PAD-UFES-20 (n = 358)*
 
 ### 4.4 Verifikasi Inferensi Aktual pada Perangkat Smartphone Fisik
 
@@ -244,7 +273,11 @@ Model `mobilenetv2.keras` (21,8 MB) beserta artefak LightGBM dan *fusion* telah 
 
 ![Gambar 4.8 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Foto Galeri (BCC 47,72%, 1081 ms)](../screenshots/testing manual/13_Hasil Skrining Awal untuk gambar dari galeri.jpeg)
 
+*Gambar 4.8 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Foto Galeri (BCC 47,72%, 1081 ms)*
+
 ![Gambar 4.9 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Kamera Smartphone dengan Koreksi Multimodal (NEV 44,55%, 714 ms)](../screenshots/testing manual/16_Hasil Skrining Awal untuk gambar dari kamera.jpeg)
+
+*Gambar 4.9 Hasil Inferensi Aktual pada Samsung Galaxy A25 5G — Kamera Smartphone dengan Koreksi Multimodal (NEV 44,55%, 714 ms)*
 
 ### 4.5 Analisis Ilmiah Keterbatasan Sistem Visi Komputer
 
@@ -257,6 +290,7 @@ Secara objektif dan ilmiah, terdapat empat keterbatasan utama yang perlu diperha
 ---
 
 ## BAB V
+
 ## KESIMPULAN DAN SARAN
 
 ### 5.1 Kesimpulan

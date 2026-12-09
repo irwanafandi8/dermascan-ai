@@ -17,6 +17,7 @@
 ---
 
 ## BAB I
+
 ## PENDAHULUAN
 
 ### 1.1 Latar Belakang
@@ -65,6 +66,7 @@ Tujuan dari pengembangan proyek DermaScan AI adalah:
 ---
 
 ## BAB II
+
 ## LANDASAN TEORI
 
 ### 2.1 Aplikasi Mobile dan Framework Flutter
@@ -121,6 +123,7 @@ Jaminan mutu perangkat lunak dilakukan melalui dua pendekatan komplementer:
 ---
 
 ## BAB III
+
 ## METODE DAN PERANCANGAN SISTEM
 
 ### 3.1 Arsitektur Sistem Keseluruhan dan Alur End-to-End
@@ -130,31 +133,32 @@ DermaScan AI dirancang dalam arsitektur *monorepo* tiga modul yang saling terpis
 2. **`backend_api/` (Stateless FastAPI Inference Server):** Memuat 6 artefak model satu kali saat *lifespan startup* (disertai 1 kali *warm-up*), menerima `POST /api/v1/screenings/analyze`, menjalankan inferensi CNN dan LightGBM secara paralel di RAM (`asyncio.to_thread` + `asyncio.gather`), lalu mengembalikan JSON Top-3 probabilitas (skala 0–100%) beserta rekomendasi dan *disclaimer* medis tanpa menulis satu pun berkas foto ke disk.
 3. **`mobile_app/` (Offline-First Flutter Android App):** Menangani profil lokal, pengambilan foto kamera/galeri, kompresi gambar, formulir gejala klinis, pengiriman HTTP `multipart/form-data`, penyimpanan atomik SQLite 3NF, serta akses riwayat, detail, catatan, dan linimasa 100% *offline*.
 
-Alur *end-to-end* sistem ditunjukkan pada diagram berikut:
+Alur *end-to-end* sistem DermaScan AI (mulai dari aksi manual pengguna hingga penyimpanan lokal dan pemulihan *error* jaringan) ditunjukkan pada Gambar 3.1 berikut:
 
 ```mermaid
-sequenceDiagram
-    actor User as Pengguna (Android)
-    participant UI as Flutter Presentation (BLoC/Cubit)
-    participant Local as SQLite 3NF & Private Storage
-    participant API as FastAPI Stateless (RAM Only)
-    participant AI as CNN MobileNetV2 + LightGBM
-
-    User->>UI: Ambil/Pilih Foto + Isi Gejala Klinis
-    UI->>UI: Kompresi Foto (< 5 MB, max 1280px, JPEG q85)
-    UI->>API: POST /api/v1/screenings/analyze (multipart/form-data)
-    API->>API: Validasi magic bytes, ukuran <= 5 MB & 9 fitur gejala
-    par Inferensi Paralel di RAM (io.BytesIO)
-        API->>AI: Prediksi Citra (MobileNetV2)
-        API->>AI: Prediksi Gejala (LightGBM)
-    end
-    AI-->>API: Probabilitas CNN & LightGBM (6 kelas)
-    API->>API: Late Fusion (0.50*CNN + 0.50*LGBM) -> Top-3 + Disclaimer
-    API-->>UI: HTTP 200 JSON (skor 0-100%, latency ms)
-    UI->>Local: Salin foto privat + Transaksi atomik 3 tabel SQLite
-    Local-->>UI: Tersimpan (offline-ready)
-    UI-->>User: Tampilkan Hasil Skrining Awal + Top-3 + Disclaimer
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F8FAFC', 'primaryBorderColor': '#1E293B', 'primaryTextColor': '#0F172A', 'lineColor': '#334155', 'fontFamily': 'Times New Roman'}}}%%
+flowchart TD
+    S(["Mulai"]) --> PREP{{"Inisialisasi App, DI get_it & SQLite 3NF"}}
+    PREP --> D_PROF{"Profil pengguna<br/>sudah ada?"}
+    D_PROF -->|Tidak| M_ONB[\"Input Profil Awal di Onboarding"/]
+    M_ONB --> DB_USR[("Simpan ke Tabel users")]
+    DB_USR --> M_SCAN
+    D_PROF -->|Ya| M_SCAN[\"Ambil/Pilih Foto Lesi & Isi Form 9 Gejala"/]
+    M_SCAN --> D_VAL{"Foto & field wajib<br/>lengkap?"}
+    D_VAL -->|Tidak| M_SCAN
+    D_VAL -->|Ya| P_COMP["Kompresi Foto (< 5 MB, max 1280px, JPEG q85)"]
+    P_COMP --> IO_REQ[/"Kirim Multipart POST /api/v1/screenings/analyze"/]
+    IO_REQ --> D_NET{"Server FastAPI<br/>terjangkau?"}
+    D_NET -->|Tidak| M_RETRY[\"Dialog Ramah: Draf Tetap Aman -> Klik Coba Lagi"/]
+    M_RETRY --> IO_REQ
+    D_NET -->|Ya| SUB_API[["Inferensi Paralel FastAPI (RAM Only)<br/>MobileNetV2 + LightGBM -> Late Fusion"]]
+    SUB_API --> IO_RES[/"Terima JSON Top-3 (Skor 0-100%, Latensi ms)"/]
+    IO_RES --> DB_SAVE[("Salin Foto Privat & Transaksi Atomik 3 Tabel SQLite")]
+    DB_SAVE --> IO_OUT[/"Tampilkan Hasil Skrining Awal, Top-3 & Disclaimer"/]
+    IO_OUT --> E(["Selesai"])
 ```
+
+*Gambar 3.1 Flowchart Alur Sistem End-to-End Aplikasi Mobile DermaScan AI (Simbol ISO/ANSI)*
 
 ### 3.2 Analisis Kebutuhan Fungsional dan Non-Fungsional
 
@@ -198,6 +202,7 @@ Seluruh dependensi mematuhi aturan ketat: **0 impor `dio` maupun `sqflite`** pad
 Basis data lokal (`dermascan_local.db`, versi 1) mengaktifkan `PRAGMA foreign_keys = ON` pada *callback* `onConfigure` di `AppDatabase`, memiliki 5 tabel 3NF dan 3 indeks performa:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#F8FAFC', 'primaryBorderColor': '#1E293B', 'primaryTextColor': '#0F172A', 'lineColor': '#334155', 'fontFamily': 'Times New Roman'}}}%%
 erDiagram
     USERS ||--o{ SCREENINGS : melakukan
     DISEASES ||--o{ SCREENINGS : prediksi_utama
@@ -205,6 +210,8 @@ erDiagram
     SCREENINGS ||--|{ SCREENING_PREDICTIONS : menghasilkan
     DISEASES ||--o{ SCREENING_PREDICTIONS : dirujuk_oleh
 ```
+
+*Gambar 3.2 Entity Relationship Diagram (ERD) Basis Data Lokal SQLite 5 Tabel 3NF*
 
 Ringkasan 5 tabel 3NF yang diimplementasikan:
 1. **`users`:** Menyimpan identitas profil lokal (`user_id`, `full_name`, `gender` dengan `CHECK IN ('L','P')`, `birth_date`, `created_at`, `updated_at`).
@@ -243,6 +250,7 @@ Model yang dipasang pada *backend* FastAPI (`backend_api/artifacts/`) dibangun m
 ---
 
 ## BAB IV
+
 ## HASIL DAN PEMBAHASAN
 
 ### 4.1 Hasil Implementasi Aplikasi Mobile Flutter dan Build APK Release
@@ -256,21 +264,39 @@ Rangkaian tangkapan layar aktual implementasi antarmuka pada perangkat Android f
 
 ![Gambar 4.1 Halaman Onboarding Selamat Datang dan Pembuatan Profil Awal](../screenshots/testing manual/1_halaman awal Selamat Datang dan buat profil.jpeg)
 
+*Gambar 4.1 Halaman Onboarding Selamat Datang dan Pembuatan Profil Awal*
+
 ![Gambar 4.2 Halaman Beranda DermaScan AI dan Navigasi Utama](../screenshots/testing manual/3_Beranda.jpeg)
+
+*Gambar 4.2 Halaman Beranda DermaScan AI dan Navigasi Utama*
 
 ![Gambar 4.3 Manajemen Multi-Profil pada Profile Switcher](../screenshots/testing manual/6_Berhasil Tambah Profil Baru.jpeg)
 
+*Gambar 4.3 Manajemen Multi-Profil pada Profile Switcher*
+
 ![Gambar 4.4 Layar Pindai Kamera dengan Kotak Fokus dan Toggle Flash](../screenshots/testing manual/14_Pindai menggunakan kamera.jpeg)
+
+*Gambar 4.4 Layar Pindai Kamera dengan Kotak Fokus dan Toggle Flash*
 
 ![Gambar 4.5 Formulir Gejala Klinis dan Lokasi Tubuh](../screenshots/testing manual/11_Form Gejala Klinis untuk gambar dari galeri(1).jpeg)
 
+*Gambar 4.5 Formulir Gejala Klinis dan Lokasi Tubuh*
+
 ![Gambar 4.6 Hasil Skrining Awal Multimodal Real (Galeri — BCC 47,72%, 1081 ms)](../screenshots/testing manual/13_Hasil Skrining Awal untuk gambar dari galeri.jpeg)
+
+*Gambar 4.6 Hasil Skrining Awal Multimodal Real (Galeri — BCC 47,72%, 1081 ms)*
 
 ![Gambar 4.7 Daftar Riwayat Skrining Lokal Offline-First (SQLite 3NF)](../screenshots/testing manual/17_Cek Riwayat Skrining.jpeg)
 
+*Gambar 4.7 Daftar Riwayat Skrining Lokal Offline-First (SQLite 3NF)*
+
 ![Gambar 4.8 Dialog Pemulihan Error Jaringan saat Server Tidak Terjangkau](../screenshots/testing manual/20_Proses Analisis Skrining ketika Uvicorn dimatikan dulu.jpeg)
 
+*Gambar 4.8 Dialog Pemulihan Error Jaringan saat Server Tidak Terjangkau*
+
 ![Gambar 4.9 Hasil Pemulihan Retry (Coba Lagi) Tanpa Menghapus Draf (NEV 42,12%, 87 ms)](../screenshots/testing manual/21_Hasil Analisis Skrining ketika Uvicorn dihidupkan lagi dan klik coba lagi.jpeg)
+
+*Gambar 4.9 Hasil Pemulihan Retry (Coba Lagi) Tanpa Menghapus Draf (NEV 42,12%, 87 ms)*
 
 ### 4.2 Hasil Evaluasi Model AI Multimodal yang Diintegrasikan
 
@@ -323,6 +349,8 @@ Tabel 4.2 menunjukkan perbandingan kinerja CNN Direct, CNN Two-Stage, LightGBM, 
 Hasil evaluasi membuktikan dua peningkatan kunci: (1) *Two-Stage Transfer Learning* meningkatkan Test Macro F1 CNN sebesar `+0.0582` dibanding *Direct ImageNet* (`0.4951 -> 0.5533`) dan meningkatkan Mean Cancer Recall dari `0.4109` menjadi `0.6039`; (2) **Multimodal Late Fusion** mengungguli seluruh model unimodal dengan **Test Accuracy `76,54%`**, **Test Macro F1 `0,6880`**, dan **Mean Cancer Recall `0,6963`** (`+0,0924` di atas CNN Two-Stage dan `+0,1014` di atas LightGBM). Visualisasi *Confusion Matrix* 300 DPI model akhir ditampilkan pada Gambar 4.10.
 
 ![Gambar 4.10 Confusion Matrix Multimodal Late Fusion pada Held-Out Test Split PAD-UFES-20 (n = 358)](../../ai_pipeline/outputs/figures/cm_fusion_pad_ufes.png)
+
+*Gambar 4.10 Confusion Matrix Multimodal Late Fusion pada Held-Out Test Split PAD-UFES-20 (n = 358)*
 
 ### 4.3 Hasil Pengujian Otomatis (Flutter dan Backend API)
 
@@ -378,6 +406,7 @@ Meskipun integrasi teknis berjalan baik, beberapa **keterbatasan ilmiah dan tekn
 ---
 
 ## BAB V
+
 ## KESIMPULAN DAN SARAN
 
 ### 5.1 Kesimpulan
