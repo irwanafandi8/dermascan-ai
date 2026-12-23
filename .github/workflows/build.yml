@@ -49,7 +49,7 @@ jobs:
         run: flutter test
 
       - name: Build Android Release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --dart-define=API_BASE_URL=https://dermascan-ai-production-9e91ec4d.up.railway.app
 
       - name: Prepare renamed release APK
         run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/DermaScan-AI-release.apk
